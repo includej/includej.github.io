@@ -130,7 +130,7 @@ Con il dito il primo tocco la mostra, il secondo la apre. Senza WebGL2 o senza J
 
 ### Now
 
-In `.adesso` il primo `<p>` è la riga grande, gli altri sono il testo. La data sotto (`.sp`) si aggiorna a mano; su uno schermo largo sta in alto a destra, come in whoami.
+In `.adesso` il primo `<p>` è la riga grande, gli altri sono il testo. La data sotto (`.sp`) si aggiorna a mano; su uno schermo largo sta in alto a destra.
 
 ### Alias email
 

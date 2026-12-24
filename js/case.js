@@ -163,8 +163,8 @@ contatti.forEach((li, i) => {
   li.addEventListener("focusout", () => accendi(i, false));
 });
 
-// Bussare. Dai vicini non c'è nessuno; l'ultima casa porta alla sezione nascosta.
-const casaIn = e => { const r = molo.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return posti.findIndex(p => p && x >= p.x && x < p.x + p.w && y > riva - p.h && y < riva + 8); };
+// Bussare. Dai vicini non c'è nessuno; l'ultima casa porta alla sezione nascosta. Si misura dalla tela: sul telefono il riquadro comincia più su, con la scritta.
+const casaIn = e => { const r = tela.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return posti.findIndex(p => p && x >= p.x && x < p.x + p.w && y > riva - p.h && y < riva + 8); };
 let dito = 0;
 molo.addEventListener("click", e => {
   const i = casaIn(e); if (i < 0) return;

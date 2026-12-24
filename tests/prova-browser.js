@@ -473,7 +473,7 @@ async function casette(b) {
     const d = await p.evaluate(() => { const R = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); }, li = [...document.querySelectorAll(".recapiti li")], testi = [document.querySelector(".molo h3"), ...li].map(R);
       const tocca = (a, b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
       return { voci: li.map(l => [l.querySelector("b").textContent, ...(l.querySelector(".mail") ? [] : [l.children[1].textContent, l.children[1].getAttribute("href")])].join("|")).join(" "), mail: (() => { const a = document.querySelector("a.mail"), { u, d } = a.dataset; return !!u && !!d && a.textContent === componiMail(u, d) && a.getAttribute("href") === "mailto:" + a.textContent; })(), urti: testi.filter((a, i) => testi.some((b, j) => j > i && tocca(a, b))).length,
-        largo: document.documentElement.scrollWidth <= innerWidth, vicino: document.querySelector(".recapiti li").getBoundingClientRect().top > R(document.querySelector("#whoami > .sp")).bottom - 8 }; });
+        largo: document.documentElement.scrollWidth <= innerWidth, vicino: document.querySelector(".recapiti li").getBoundingClientRect().top > R(document.querySelector("#whoami .presentazione")).bottom - 8 }; });
     ok(d.voci === "linkedin|dej|https://www.linkedin.com/in/dejan-n/ mail github|includej|https://github.com/includej instagram|dej|https://www.instagram.com/dejannuzzi/ twitch|i won't say where|" && d.mail, m + d.voci + " " + d.mail);
     ok(!d.urti && d.largo && d.vicino, m + JSON.stringify(d));
     const spenta = await colori(p);
@@ -488,12 +488,14 @@ async function casette(b) {
     await p.mouse.click(...await casa(7)); await p.waitForTimeout(900); ok(await p.evaluate(sezione) === "#unsaid", m + "l'ottava casa non apre");
     ok(!err.length, m + err.join("; ")); await c.close();
   }
-  // telefono: sei case, i nomi in lista, toccando una casa si accende la sua voce
-  const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), p = await c.newPage();
+  // telefono: sei case, i nomi in lista; bussando alla porta di una casa si accende la sua voce, sopra i tetti non risponde nessuno
+  const c = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }), p = await c.newPage(), accese = () => p.evaluate(() => [...document.querySelectorAll(".recapiti li.su b")].map(b => b.textContent).join());
   await p.goto(base + "/#whoami"); await p.waitForTimeout(400);
-  const r = await p.evaluate(() => { const c = document.querySelector(".molo canvas"); c.scrollIntoView({ block: "center" }); const r = c.getBoundingClientRect(), l = document.querySelector('[data-casa="3"]').getBoundingClientRect(); return { x: r.left + r.width * .42, y: r.top + r.height * .5, sotto: l.top >= r.bottom - 1, alto: l.height, largo: document.documentElement.scrollWidth }; });
-  await p.touchscreen.tap(r.x, r.y); await p.waitForTimeout(200);
-  ok(r.sotto && r.alto >= 32 && r.largo === 390 && await p.evaluate(() => [...document.querySelectorAll(".recapiti li.su b")].map(b => b.textContent).join()) === "github", `casette, telefono: ${JSON.stringify(r)}`);
+  const r = await p.evaluate(() => { const c = document.querySelector(".molo canvas"); c.scrollIntoView({ block: "center" }); const r = c.getBoundingClientRect(), l = document.querySelector('[data-casa="3"]').getBoundingClientRect(), larghe = [150, 160, 164, 164, 160, 136], k = 358 / 934; let x = 16;
+    return { porte: larghe.map(w => (x += w * k) - w * k / 2), porta: r.top + r.height * .62, cielo: r.top - 12, sotto: l.top >= r.bottom - 1, alto: l.height, largo: document.documentElement.scrollWidth }; });
+  await p.touchscreen.tap(r.porte[2], r.cielo); await p.waitForTimeout(200); const sopra = await accese(), voci = [];
+  for (const x of r.porte.slice(0, 5)) { await p.touchscreen.tap(x, r.porta); await p.waitForTimeout(200); voci.push(await accese()); }
+  ok(r.sotto && r.alto >= 32 && r.largo === 390 && !sopra && voci.join(" ") === "linkedin mail github instagram twitch", `casette, telefono: ${JSON.stringify({ ...r, sopra, voci })}`);
   await c.close();
 }
 
@@ -1353,7 +1355,7 @@ async function ozio(b, anche = []) {
   await Promise.all([0, 1, 2].map(async () => { while (coda.length) {
     const [viewport, dove] = coda.shift(), tel = viewport.width < 600, c = await b.newContext({ viewport, isMobile: tel, hasTouch: tel }), p = await c.newPage();
     await p.addInitScript(() => { window.ultimo = 0; const r = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => { ultimo = performance.now(); return r(f); }; });
-    await p.goto(base + "/" + dove); ok(await p.waitForFunction(() => performance.now() > 2500 && performance.now() - ultimo > 1000, null, { timeout: 12000, polling: 200 }).then(() => true, () => false), `ozio (${viewport.width}, ${dove}): non si ferma mai`); await c.close();
+    await p.goto(base + "/" + dove); ok(await p.waitForFunction(() => performance.now() > 2500 && performance.now() - ultimo > 1000, null, { timeout: ATTESA, polling: 200 }).then(() => true, () => false), `ozio (${viewport.width}, ${dove}): non si ferma mai`); await c.close();
   } }));
 }
 

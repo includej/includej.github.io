@@ -283,13 +283,11 @@ body:not(:has(#whoami.attiva)) .dietro { display: none; }
 @keyframes bussa { to { opacity: 0; transform: translateY(-36px); } }
 html.js .molo:not(.stretto) { margin-top: 52px; margin-bottom: -28px; } /* l'acqua svanisce: il vuoto sotto c'è già */
 @media (min-width: 900px) {
-  #whoami { position: relative; width: var(--larga); margin-inline: calc((100% - var(--larga)) / 2); }
-  #whoami > :is(p, ul) { max-width: var(--colonna); }
+  #whoami { width: var(--larga); margin-inline: calc((100% - var(--larga)) / 2); }
   body:has(#whoami.attiva) { padding-bottom: 58px; } /* sotto le case c'è solo la barra: la pagina non scorre */
   #whoami .presentazione { columns: 2; column-gap: 56px; margin-bottom: 0; }
   #whoami .presentazione p { break-inside: avoid; margin-bottom: 13px; }
   #whoami .presentazione p:first-child { column-span: all; font-size: 20px; line-height: 1.6; margin-bottom: 14px; }
-  #whoami > .sp { position: absolute; right: 0; top: 0; margin: 0; }
 }
 /* projects (js/progetti.js): tre domande. Ogni figura risponde a chi la guarda, e da sola non si muove */
 #projects .perche { margin: 22px 0 0; font-size: 16px; line-height: 1.7; color: var(--risalto); text-wrap: balance; }
@@ -639,7 +637,7 @@ body.cielo { background: transparent; }
   main { margin-inline: calc((100vw - var(--colonna)) / 2 - var(--pad)) 0; }
   main section { margin-top: calc(var(--cima) - 84px); }
   #now, main section:only-child { position: relative; width: var(--larga); margin-inline: calc((100% - var(--larga)) / 2); }
-  #now > .sp { position: absolute; right: 0; top: 0; margin: 0; } /* la data in alto a destra, come in whoami */
+  #now > .sp { position: absolute; right: 0; top: 0; margin: 0; } /* la data in alto a destra */
   :is(#whoami .presentazione, .adesso) { margin-top: 16px; }
   .adesso p:first-child { font-size: 20px; line-height: 1.6; }
   /* la home: l'intro in cima alla cornice, le letture in fondo, i nomi nel mezzo; se non ci stanno si allarga verso i due capi */
