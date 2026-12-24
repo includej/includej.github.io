@@ -1,4 +1,307 @@
----
-layout: home
-# Index page
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- il browser esegue e carica solo ciò che viene da questo sito -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>includej</title>
+<!-- quello che si vede quando qualcuno condivide il link: le parole sono quelle della pagina -->
+<meta name="description" content="hi, i'm dej. i think a lot and say about a third of it out loud. the rest ends up here.">
+<link rel="canonical" href="https://includej.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://includej.github.io/">
+<meta property="og:title" content="includej">
+<meta property="og:description" content="hi, i'm dej. i think a lot and say about a third of it out loud. the rest ends up here.">
+<meta property="og:image" content="https://includej.github.io/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="a portrait made of letters: one hand over the eyes, an eye in each palm">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101314">
+<link rel="preload" href="fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="64x64" href="img/ritratto-64.png">
+<link rel="apple-touch-icon" href="img/ritratto-180.png">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/subito.js"></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">skip to content</a>
+<header>
+  <h1><button class="nome" type="button" aria-description="a koi swims by">includej</button></h1>
+  <nav aria-label="Main"><a href="#home">/home</a> <a href="#whoami">/whoami</a></nav>
+  <span>2026©</span>
+</header>
+<main id="contenuto">
+  <section id="home" class="attiva" aria-labelledby="t-home">
+    <h2 id="t-home" class="solo-lettori">/home</h2>
+    <canvas class="tela" aria-hidden="true"></canvas>
+    <div class="colonna">
+      <p class="intro"><span>hi, i'm dej.</span> <span>i think a lot and say about a third of it out loud.</span> <span>the rest ends up here.</span></p>
+      <p class="mezza" aria-hidden="true"></p>
+      <ul class="mezze" hidden>
+        <li data-poi="look again">nothing to see here</li>
+        <li data-poi="i'm thinking">i'm fine</li>
+        <li data-porta>there is an eighth door</li>
+        <li data-poi="stay a little longer">you can leave now</li>
+        <li data-poi="i almost told you">never mind</li>
+        <li data-poi="read it again">not important</li>
+        <li data-poi="i remember all of it">i don't remember</li>
+        <li data-poi="it's everything">it's nothing</li>
+        <li data-poi="try the 7" data-porta>no secrets here</li>
+        <li data-poi="that's a third">that's all</li>
+        <li data-poi="ask me twice">ask someone else</li>
+        <li data-poi="i have too many">i have no idea</li>
+        <li data-poi="touch the name">just a name</li>
+        <li>you're still here</li>
+        <li>not everyone looks here</li>
+        <li>come closer</li>
+        <li>keep this between us</li>
+        <li>one more, then you go</li>
+        <li>i never said this aloud</li>
+        <li>i deleted this twice</li>
+        <li>this is the other two thirds</li>
+        <li>you weren't meant to see this</li>
+        <li>what would you have said?</li>
+        <li>you found this one</li>
+        <li>i was hoping you'd ask</li>
+        <li>don't tell them</li>
+        <li>it changes on mondays</li>
+        <li>ask me who i am. twice</li>
+        <li>hold still, it looks back</li>
+        <li>my name hides a fish</li>
+      </ul>
+      <ol class="voci">
+        <li><a href="#whoami"><span class="n">01.</span> <b>whoami</b> <span class="nota">a question i keep answering differently</span></a></li>
+        <li><a href="#projects"><span class="n">02.</span> <b>projects</b> <span class="nota">ideas that wouldn't leave me alone</span></a></li>
+        <li><a href="#people"><span class="n">03.</span> <b>people</b> <span class="nota">most of them don't know they're here</span></a></li>
+        <li><a href="#tools"><span class="n">04.</span> <b>tools</b> <span class="nota">things i reach for without thinking</span></a></li>
+        <li><a href="#now"><span class="n">05.</span> <b>now</b> <span class="nota">where my head is these days</span></a></li>
+        <li><a href="#library"><span class="n">06.</span> <b>library</b> <span class="nota">books that argued with me. some won.</span></a></li>
+      </ol>
+      <div class="leggo" hidden><p>currently reading</p><ul></ul></div>
+      <p class="piede">currently building in: <span data-poi="41.9028°, 12.4964°">63.4305°, 10.3951°</span></p>
+    </div>
+    <a class="palco" href="#whoami" tabindex="-1" aria-hidden="true"></a>
+  </section>
+
+  <section id="whoami" aria-labelledby="t-whoami">
+    <h2 id="t-whoami">whoami</h2>
+    <div class="presentazione">
+      <p>some people count countries. i count the doors i can still knock on.</p>
+      <p>the first is by the sea, where i was born. then there are islands, big cities, the other side of the world. i set out to photograph wild places. i kept finding people.</p>
+      <p>now i build software. in the morning there's nothing, by evening it works, and the next day i want to know why. i still shoot on film, because you get one chance and it never comes out perfect.</p>
+      <p>none of it adds up, and i studied accounting.</p>
+      <p>i've played the piano since i was four. if you have one at home, expect a knock.</p>
+      <p>i'm quiet, the curious kind. i listen, and what you tell me stays with me. it's only fair that i go first: there's a place i felt i belonged to long before i saw it.</p>
+      <p>a few of the houses down here are mine. i'm probably outdoors, but knock anyway.</p>
+    </div>
+    <p class="sp">last updated: dec 2026 · v1</p>
+    <div class="molo">
+      <h3>come by. one of these lights is always on.</h3>
+      <ul class="recapiti">
+        <li data-casa="1"><b>linkedin</b> <a href="https://www.linkedin.com/in/dejan-n/" target="_blank" rel="noopener">dej</a></li>
+        <li data-casa="2"><b>mail</b> <a class="mail" data-u="includej" data-d="duck.com">includej [at] duck.com</a></li>
+        <li data-casa="3"><b>github</b> <a href="https://github.com/includej" target="_blank" rel="noopener">includej</a></li>
+        <li data-casa="4"><b>instagram</b> <a href="https://www.instagram.com/dejannuzzi/" target="_blank" rel="noopener">dej</a></li>
+        <li data-casa="5"><b>twitch</b> <span>i won't say where</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects" aria-labelledby="t-projects">
+    <h2 id="t-projects">projects</h2>
+    <p class="perche">one question won't leave: <span>what stays?</span></p>
+
+    <article class="domanda" id="one-door">
+      <h3>when every app disappears?</h3>
+      <p class="risposta">a folder of plain text i can still read. i was getting lost between apps, so i gave my days one door. one user, no complaints so far. <a href="one-door/">how it's built</a></p>
+      <div class="figura ingresso">
+        <ul class="vie">
+          <li><button type="button" data-file="expenses/2026-12.md" data-riga="- coffee [date:: 2026-12-22] [amount:: 3.2] #cat/food"><b>the terminal</b><span>expense 3.20 coffee food</span></button></li>
+          <li><button type="button" data-file="deadlines.md" data-riga="- exam [due:: 2027-01-20]" data-nota="and it reminds me, before it's too late."><b>a chat bot</b><span>deadline 2027-01-20 exam</span></button></li>
+          <li><button type="button" data-file="workouts.csv" data-riga="118,2026-12-22,push,bench press,3,8,40"><b>the browser</b><span>one tap on the gym card</span></button></li>
+          <li><button type="button" data-file="sessions.csv" data-riga="204,2026-12-22,21:10,,,study" data-nota="no end time: the timer is still running."><b>a shortcut</b><span>start the study timer</span></button></li>
+          <li><button type="button" data-file="learning.csv" data-riga="57,2026-12-22,21:12,21:48,36,logic" data-nota="i didn't do anything. it noticed."><b>the app i study with</b><span>&nbsp;</span></button></li>
+          <li><button type="button" data-file="expenses/2026-12.md" data-riga="- coffee [date:: 2026-12-22] [amount:: 3.2] #cat/food" data-nota="the same line the terminal wrote. that's the point."><b>an ai</b><span>"coffee, three twenty"</span></button></li>
+        </ul>
+        <div class="uscio" aria-hidden="true"><canvas class="luce"></canvas><canvas class="pavimento"></canvas><canvas class="stipite"></canvas><canvas class="anta"></canvas></div>
+        <p class="scritto" aria-hidden="true"><span class="file">a folder of plain text</span><span class="aggiunta"></span><span class="postilla"></span></p>
+        <p class="voce solo-lettori" aria-live="polite"></p>
+      </div>
+    </article>
+
+    <article class="domanda" id="words">
+      <h3>when you forget 95 words in 100?</h3>
+      <p class="risposta">enough to find the right one, eight times out of ten, if you're a search engine. i took two apart, because that's how i understand things. <a href="95-in-100/">how it was measured</a></p>
+      <div class="figura oblio">
+        <p class="pagina-eden">His vacation had consumed nearly all he had earned in the laundry, and he was so far from his market that weeks must elapse before he could hope for the first returns from his hack-work. Except at such times as he saw Ruth, or dropped in to see his sister Gertrude, he lived a recluse, in each day accomplishing at least three days’ labor of ordinary men. He slept a scant five hours, and only one with a constitution of iron could have held himself down, as Martin did, day after day, to nineteen consecutive hours of toil. He never lost a moment. On the looking-glass were lists of definitions and pronunciations; when shaving, or dressing, or combing his hair, he conned these lists over. Similar lists were on the wall over the oil-stove, and they were similarly conned while he was engaged in cooking or in washing the dishes. New lists continually displaced the old ones. Every strange or partly familiar word encountered in his reading was immediately jotted down, and later, when a sufficient number had been accumulated, were typed and pinned to the wall or looking-glass. He even carried them in his pockets, and reviewed them at odd moments on the street, or while waiting in butcher shop or grocery to be served.</p>
+        <p class="sp">martin eden pinned his words to a mirror. the eleven that stay, i chose.</p>
+        <table>
+          <caption>of the ten closest words, how many it still finds</caption>
+          <thead><tr><th scope="col">gone</th><th scope="col">redis</th><th scope="col">vespa</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><button type="button">0%</button></th><td>8.0</td><td>8.0</td></tr>
+            <tr><th scope="row"><button type="button">10%</button></th><td>8.0</td><td>8.0</td></tr>
+            <tr><th scope="row"><button type="button">25%</button></th><td>8.0</td><td>7.9</td></tr>
+            <tr><th scope="row"><button type="button">50%</button></th><td>7.9</td><td>7.9</td></tr>
+            <tr><th scope="row"><button type="button">75%</button></th><td>8.0</td><td>8.1</td></tr>
+            <tr><th scope="row"><button type="button">90%</button></th><td>8.2</td><td>8.4</td></tr>
+            <tr><th scope="row"><button type="button">95%</button></th><td>8.4</td><td>8.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="domanda" id="looking">
+      <h3>when nobody's looking?</h3>
+      <p class="risposta">less. i finish more when somebody might notice, so i made this site and left the curtain open. if there's something new next time you pass by, it worked.</p>
+      <div class="figura studio"><canvas role="img" aria-label="The Art of Painting by Johannes Vermeer, in coloured letters: from behind a curtain, we watch a painter at work"></canvas><p class="sp stato">he only paints while you're looking.</p></div>
+    </article>
+  </section>
+
+  <section id="people" aria-labelledby="t-people">
+    <h2 id="t-people">people</h2>
+    <p class="sp sotto">people who inspired me</p>
+    <ul class="gente" data-prima="i'd ask:" aria-label="people, and what i'd ask them">
+      <li data-chi="graham" data-tinta="#ffa552"><b>Paul Graham</b> <span class="nota">how do you know when an essay is finished?</span></li>
+      <li data-chi="hotz" data-tinta="#62d694"><b>George Hotz</b> <span class="nota">when did you first take your hands off the wheel?</span></li>
+      <li data-chi="karpathy" data-tinta="#ff9aa2"><b>Andrej Karpathy</b> <span class="nota">what did it learn that you never taught it?</span></li>
+      <li data-chi="bellard" data-tinta="#8fe3b4"><b>Fabrice Bellard</b> <span class="nota">what did you do while it was counting?</span></li>
+      <li data-chi="fridman" data-tinta="#a9c6ff"><b>Lex Fridman</b> <span class="nota">how long do you let a silence last?</span></li>
+      <li data-chi="caravaggio" data-tinta="#dcc870"><b>Caravaggio</b> <span class="nota">whose scream is it?</span></li>
+      <li data-chi="antoniotti" data-tinta="#ffdfe9"><b>Chloé Antoniotti</b> <span class="nota">how do you know when the bouquet is full?</span></li>
+      <li data-chi="rani" data-tinta="#cfe3ff"><b>Hania Rani</b> <span class="nota">how long did you look at the mountain before you played it?</span></li>
+      <li data-chi="fibonacci" data-tinta="#ffd05e"><b>Fibonacci</b> <span class="nota">did anyone ever tell you about the sunflowers?</span></li>
+      <li data-chi="escher" data-tinta="#f3937a"><b>Escher</b> <span class="nota">do the little ones know they're all the same size?</span></li>
+      <li data-chi="godel" data-tinta="#f4bd90"><b>Gödel</b> <span class="nota">what do you believe that you can't prove?</span></li>
+      <li data-chi="chopin" data-tinta="#ffd9a0"><b>Chopin</b> <span class="nota">did you ever play it the same way twice?</span></li>
+      <li data-chi="leonardo" data-tinta="#e8bf88"><b>Leonardo da Vinci</b> <span class="nota">did you ever jump?</span></li>
+      <li data-chi="feynman" data-tinta="#a3d6ff"><b>Richard Feynman</b> <span class="nota">could you explain this one to me, slowly?</span></li>
+    </ul>
+  </section>
+
+  <section id="tools" aria-labelledby="t-tools">
+    <h2 id="t-tools">tools</h2>
+    <p class="sp sotto">my fav tools</p>
+    <ul class="attrezzi">
+      <li data-tinta="#ff6b6b"><a href="https://www.raycast.com/" target="_blank" rel="noopener" data-cmd="open raycast" data-nota="where did i put it?"><img loading="lazy" src="img/tools/raycast.png" alt="" width="72" height="72"><span class="et">raycast</span></a></li>
+      <li data-tinta="#3be055"><a href="https://iterm2.com/" target="_blank" rel="noopener" data-cmd="open iterm" data-nota="what's really going on in there?"><img loading="lazy" src="img/tools/iterm.png" alt="" width="72" height="72"><span class="et">iterm</span></a></li>
+      <li data-tinta="#a78bfa"><a href="https://obsidian.md/" target="_blank" rel="noopener" data-cmd="open obsidian" data-nota="what was i thinking?"><img loading="lazy" src="img/tools/obsidian.png" alt="" width="72" height="72"><span class="et">obsidian</span></a></li>
+      <li data-tinta="#9fb0ff"><a href="https://www.opal.so/" target="_blank" rel="noopener" data-cmd="open opal" data-nota="do i really need to open it?"><img loading="lazy" src="img/tools/opal.png" alt="" width="72" height="72"><span class="et">opal</span></a></li>
+      <li data-tinta="#a4d65e"><a href="https://www.forestapp.cc/" target="_blank" rel="noopener" data-cmd="open forest" data-nota="can it wait until the tree grows?"><img loading="lazy" src="img/tools/forest.png" alt="" width="72" height="72"><span class="et">forest</span></a></li>
+      <li data-tinta="#dfe5e6"><a href="https://learnharness.ai/" target="_blank" rel="noopener" data-cmd="open learnharness" data-nota="do i know it, or have i only read it?"><img loading="lazy" src="img/tools/learnharness.png" alt="" width="72" height="72"><span class="et">learn harness</span></a></li>
+    </ul>
+  </section>
+
+  <section id="now" aria-labelledby="t-now">
+    <h2 id="t-now">now</h2>
+    <div class="adesso">
+      <p>must i write?</p>
+      <p>rilke says to ask yourself that, in the quietest hour of the night. it's in the first letter of the book i'm reading.</p>
+      <p>in 2027 i'll try to answer: essays, on substack. an essay is an attempt, that's what the word means, and it's all i'm promising. <span class="wip">wip</span></p>
+    </div>
+    <p class="sp">updated: 24 dec 2026</p>
+  </section>
+
+  <section id="library" aria-labelledby="t-library">
+    <h2 id="t-library">library</h2>
+    <p class="sp sotto">got a book you couldn't put down? <button type="button" class="lascia">put it down here</button></p>
+    <ul class="libri">
+      <li class="libro" data-stato="reading" data-copertina="img/libri/letters-to-a-young-poet.jpg" data-tinta="#b3a437 #4d1815 #6f7a3a" data-nota="live the questions"><span class="titolo"><a href="https://www.themarginalian.org/2012/06/01/rilke-on-questions/" target="_blank" rel="noopener">Letters to a Young Poet</a></span> <span class="autore">Rainer Maria Rilke</span></li>
+      <li class="libro" data-stato="reading" data-copertina="img/libri/wohpe.jpg" data-tinta="#0c1d2a #8fe3ea #2e8c9c" data-nota="how it got written"><span class="titolo"><a href="https://antirez.com/news/136" target="_blank" rel="noopener">Wohpe</a></span> <span class="autore">Salvatore Sanfilippo</span></li>
+      <li class="libro" data-stato="read" data-copertina="img/libri/monte-cristo.jpg" data-tinta="#3f3f4a #e8c3b8 #c99a90" data-spessore="44"><span class="titolo"><a href="https://www.smithsonianmag.com/history/the-real-count-of-monte-cristo-was-alexandre-dumas-father-a-trailblazing-black-general-180988347/" target="_blank" rel="noopener">The Count of Monte Cristo</a></span> <span class="autore">Alexandre Dumas</span></li>
+      <li class="libro" data-stato="read" data-copertina="img/libri/war-and-peace.jpg" data-tinta="#8f1a17 #ecc878 #c9983f" data-spessore="48"><span class="titolo"><a href="https://themillions.com/2021/05/the-case-for-war-and-peace-and-rereading.html" target="_blank" rel="noopener">War and Peace</a></span> <span class="autore">Leo Tolstoy</span></li>
+      <li class="libro" data-stato="read" data-copertina="img/libri/notes-from-underground.jpg" data-tinta="#a3524b #f3e2bd #3a2320" data-spessore="27"><span class="titolo"><a href="https://aeon.co/essays/the-strange-political-history-of-the-underground" target="_blank" rel="noopener">Notes from Underground</a></span> <span class="autore">Fyodor Dostoevsky</span></li>
+      <li class="libro" data-stato="read" data-copertina="img/libri/invisible-cities.jpg" data-tinta="#14808f #f6efc4 #d9bd49"><span class="titolo"><a href="https://www.theparisreview.org/interviews/2027/the-art-of-fiction-no-130-italo-calvino" target="_blank" rel="noopener">Invisible Cities</a></span> <span class="autore">Italo Calvino</span></li>
+      <li class="libro" data-stato="read" data-copertina="img/libri/one-no-one.jpg" data-tinta="#e6e4dd #33302e #a8322b"><span class="titolo"><a href="https://lithub.com/one-none-and-a-hundred-grand/" target="_blank" rel="noopener">One, No One and One Hundred Thousand</a></span> <span class="autore">Luigi Pirandello</span></li>
+      <li class="libro" data-stato="read" data-copertina="img/libri/godel-escher-bach.jpg" data-tinta="#17110e #e3a765 #a85f2c"><span class="titolo"><a href="https://www.theatlantic.com/magazine/archive/2013/11/the-man-who-would-teach-machines-to-think/309529/" target="_blank" rel="noopener">Gödel, Escher, Bach</a></span> <span class="autore">Douglas Hofstadter</span></li>
+      <li class="libro" data-stato="read" data-copertina="img/libri/zarathustra.jpg" data-tinta="#241d33 #d8c283 #bead7e"><span class="titolo"><a href="https://aeon.co/essays/the-mysticism-of-nietzsches-doctrine-of-the-eternal-return" target="_blank" rel="noopener">Thus Spoke Zarathustra</a></span> <span class="autore">Friedrich Nietzsche</span></li>
+      <li class="libro" data-stato="read" data-copertina="img/libri/martin-eden.jpg" data-tinta="#1d3a68 #dcb87c #7fa3a0"><span class="titolo"><a href="https://lithub.com/jack-london-rags-to-riches-and-back-again/" target="_blank" rel="noopener">Martin Eden</a></span> <span class="autore">Jack London</span></li>
+      <li class="libro" data-stato="read" data-copertina="img/libri/letters-to-lucilius.jpg" data-tinta="#0f0d0c #efe9df #d9772f"><span class="titolo"><a href="https://www.themarginalian.org/2019/04/17/seneca-letter-1-time/" target="_blank" rel="noopener">Letters to Lucilius</a></span> <span class="autore">Seneca</span></li>
+    </ul>
+    <ul class="citazioni" hidden>
+      <li data-di="paul graham">The same book would get compiled differently at different points in your life.</li>
+      <li data-libro="The Count of Monte Cristo" data-di="dumas">All human wisdom is summed up in these two words: wait and hope.</li>
+      <li data-libro="Letters to a Young Poet" data-di="rilke">Live the questions now.</li>
+      <li data-libro="Invisible Cities" data-di="calvino">You take delight not in a city's seven or seventy wonders, but in the answer it gives to a question of yours.</li>
+      <li data-libro="Letters to Lucilius" data-di="seneca">Everywhere means nowhere.</li>
+      <li data-libro="One, No One and One Hundred Thousand" data-di="pirandello">I took all the paths. Though I didn't walk them, but hesitated with every step.</li>
+      <li data-di="paul graham">Reading and experience train your model of the world.</li>
+      <li data-libro="War and Peace" data-di="tolstoy">Patience and time are my warriors, my champions.</li>
+      <li data-libro="Thus Spoke Zarathustra" data-di="nietzsche">One must still have chaos in one, to give birth to a dancing star.</li>
+      <li data-di="paul graham">You can't write well without reading well.</li>
+      <li data-libro="Gödel, Escher, Bach" data-di="hofstadter">It always takes longer than you expect, even when you take into account Hofstadter's Law.</li>
+      <li data-libro="Notes from Underground" data-di="dostoevsky">Twice two makes five is sometimes a very charming thing too.</li>
+      <li data-libro="Martin Eden" data-di="jack london">Every page of every book was a peep-hole into the realm of knowledge.</li>
+      <li data-libro="Wohpe" data-di="antirez">By writing you look for things, and if you insist enough you end up really finding them.</li>
+      <li data-di="paul graham">The phrase "already read" seems almost ill-formed.</li>
+    </ul>
+    <form class="consiglia" novalidate hidden>
+      <svg width="0" height="0" aria-hidden="true"><filter id="sbavo" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="grana"/><feDisplacementMap in="SourceGraphic" in2="grana" scale="1.3"/></filter></svg>
+      <h3>leave me a book</h3>
+      <div class="aperto">
+        <div class="coperta" aria-hidden="true"></div>
+        <div class="pagina destra">
+          <textarea id="c-titolo" enterkeyhint="next" name="titolo" aria-label="title" rows="1" maxlength="150" autocomplete="off" spellcheck="false" placeholder="the title"></textarea>
+          <textarea id="c-autore" enterkeyhint="next" name="autore" aria-label="author" rows="1" maxlength="150" autocomplete="off" spellcheck="false" placeholder="who wrote it"></textarea>
+          <input id="c-da" enterkeyhint="next" name="da" type="text" aria-label="your name, optional" maxlength="80" autocomplete="off" spellcheck="false" placeholder="your name, if you like">
+          <button type="submit">send it <span aria-hidden="true"></span></button>
+        </div>
+        <div class="pagina sinistra">
+          <textarea id="c-perche" name="perche" aria-label="why" maxlength="800" spellcheck="false" placeholder="why couldn't you put it down?"></textarea>
+        </div>
+      </div>
+      <p class="esito" role="status"></p>
+    </form>
+  </section>
+
+  <section id="unsaid" aria-labelledby="t-unsaid" data-nosnippet>
+    <h2 id="t-unsaid" class="solo-lettori">unsaid</h2>
+    <ul class="pensieri">
+      <li>what do you know that nobody ever asked you?</li>
+      <li>what would you make, if nobody could see it?</li>
+      <li>what are you not saying?</li>
+      <li>you found the other two thirds. where do you keep yours?</li>
+      <li>what did you almost say today?</li>
+      <li>when did you last stay this still?</li>
+    </ul>
+    <p class="sp">you weren't told about this page. the question changes on mondays, and you don't have to answer out loud.</p>
+  </section>
+</main>
+<nav class="barra" aria-label="Sections">
+  <div class="schede">
+    <a href="#home" data-i="0"><span class="num">0:</span>home</a>
+    <a href="#whoami" data-i="1"><span class="num">1:</span>whoami</a>
+    <a href="#projects" data-i="2"><span class="num">2:</span>projects</a>
+    <a href="#people" data-i="3"><span class="num">3:</span>people</a>
+    <a href="#tools" data-i="4"><span class="num">4:</span>tools</a>
+    <a href="#now" data-i="5"><span class="num">5:</span>now</a>
+    <a href="#library" data-i="6"><span class="num">6:</span>library</a>
+    <span class="invio" aria-hidden="true"><svg width="11" height="9" viewBox="0 0 11 9" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M10 .5V5.5H1.5M4 3 1.5 5.5 4 8"/></svg> enter</span>
+  </div>
+  <button class="neve" type="button" aria-pressed="false" aria-label="let it snow">*</button>
+</nav>
+<script src="js/nav.js" defer></script>
+<script src="js/neve.js" defer></script>
+<script src="js/koi.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/case.js" defer></script>
+<script src="js/aurora.js" defer></script>
+<script src="js/progetti.js" defer></script>
+<script src="js/lettere.js" defer></script>
+<script src="js/tools.js" defer></script>
+<script src="js/library.js" defer></script>
+<script src="js/people.js" defer></script>
+<script src="js/sette.js" defer></script>
+<script src="js/home/motore.js" defer></script>
+<script src="js/home/pagina.js" defer></script>
+<script src="js/home/parole.js" defer></script>
+<script src="js/home/nomi.js" defer></script>
+<script src="js/home/stormo.js" defer></script>
+<script src="js/home/home.js" defer></script>
+</body>
+</html>

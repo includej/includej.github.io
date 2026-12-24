@@ -1,0 +1,97 @@
+/* La pagina lunga della seconda domanda (95-in-100/). La base è css/one-door.css: qui solo la mappa, i grafici e la riparazione. */
+:root{--caldo:#ffd071;--redis:#e2786c;--vespa:#4a9ed6;--lontano:#73817d;--vista:#b7c2bf}
+.cita{margin:0;border-left:2px solid var(--accent);padding:4px 0 4px 20px;display:grid;gap:10px;max-width:68ch}
+.cita p{font-size:clamp(18px,2.1vw,21px);line-height:1.55;color:var(--strong)}
+.cita footer{all:unset;font:400 13px var(--mono);color:var(--muted)}
+
+@media (max-width:411px){.term pre{font-size:max(10.5px,calc((100vw - 66px)/27))}} /* la riga più lunga entra anche in un telefono */
+
+/* i comandi sopra le figure */
+.comandi{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.scelta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:400 13px var(--mono);color:var(--muted)}
+.scelta span{margin-right:4px}
+.scelta button{all:unset;box-sizing:border-box;cursor:pointer;touch-action:manipulation;padding:0 11px;min-height:34px;display:inline-grid;place-items:center;border:1px solid var(--line);color:var(--fg)}
+@media (hover: hover) and (pointer: fine){.scelta button:hover{border-color:var(--muted);color:var(--strong)}}
+.scelta button[aria-pressed=true]{border-color:var(--accent);color:var(--strong);background:var(--panel)}
+.scelta button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn.ghost[aria-pressed=true]{border-color:var(--accent);color:var(--strong)}
+@media (pointer:coarse){.scelta button{min-height:44px;padding:0 13px}}
+
+.mappa{border:1px solid var(--line);background:var(--panel);min-width:0;overflow:hidden}
+.mappa canvas{display:block;width:100%;height:560px}
+.mappa noscript p{padding:16px;color:var(--muted)}
+@media (max-width:700px){.mappa canvas{height:540px}}
+.detto{font:400 14px/1.6 var(--mono);color:var(--fg);min-height:3.2em}
+.strada{color:var(--muted);margin-right:8px}
+@media (max-width:860px){.detto{min-height:8em}.strada{display:block}}
+.detto b{color:var(--caldo);font-weight:400}
+
+/* i grafici */
+.grafici{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grafici.uno{grid-template-columns:minmax(0,1fr)}
+.grafico,.pannello{border:1px solid var(--line);background:var(--panel);padding:14px 16px 6px;min-width:0;margin:0}
+.testa{display:flex;flex-wrap:wrap;gap:2px 20px;justify-content:space-between;align-items:baseline;min-height:1.7em}
+.titolo{font:700 13px var(--mono);color:var(--strong)}
+.lettura{font:400 12px/1.6 var(--mono);color:var(--fg)}
+.grafico svg,.pannello svg{display:block;width:100%;height:auto;touch-action:pan-y pinch-zoom}
+.griglia{stroke:var(--line)}
+.mira{stroke:var(--muted);opacity:0}
+.linea{fill:none;stroke-width:2;stroke-linejoin:round}
+.grafico circle{stroke:var(--panel);stroke-width:2}
+.redis .linea,.redis.nuovo{stroke:var(--redis)}.vespa .linea{stroke:var(--vespa)}.mai .linea{stroke:var(--muted)}
+.redis circle{fill:var(--redis)}.vespa circle{fill:var(--vespa)}.mai circle{fill:var(--muted)}
+.ferma .linea{stroke-dasharray:6 5}.ferma circle{fill:var(--panel);stroke:var(--vespa)}.redis.ferma circle{stroke:var(--redis)}
+.fra{fill:var(--caldo);opacity:.1}
+.banda{opacity:.2}.redis.banda{fill:var(--redis)}.vespa.banda{fill:var(--vespa)}.mai.banda{fill:var(--muted)}
+.mai,.fra{transition:opacity .35s}
+.solo .mai,.solo .fra{opacity:0}
+@media (max-width:760px){.grafici{grid-template-columns:minmax(0,1fr)}}
+
+/* la riparazione */
+.riparo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:980px){.riparo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.due{grid-template-columns:minmax(0,1fr)}
+  /* sul telefono si vede un passo alla volta, tutti nello stesso posto: le figure restano ferme sotto il bottone */
+  .riparo .steps{gap:0}.riparo .steps li{grid-area:1/1;visibility:hidden}.riparo .steps li.on{visibility:visible}.riparo .steps .x{display:block}}
+.pannello circle{fill:var(--fg)}
+.pannello line,.pannello path.sposta{stroke-width:1.6;fill:none;transition:opacity .35s}
+.suo{stroke:var(--muted)}.gia{stroke:var(--muted)}
+.pannello.redis .nuovo{stroke:var(--redis);stroke-width:2.2}.pannello.vespa .nuovo{stroke:var(--vespa);stroke-width:2.2}
+.nuovo{opacity:0}
+.lei rect{fill:var(--panel)}.lei text{fill:var(--strong);font-weight:700}
+.lei,.lista,.finito,.sposta{transition:opacity .35s}
+.lista rect{fill:none;stroke:var(--line)}.lista,.finito{opacity:0}
+.lista .ultima{fill:var(--vespa);stroke:var(--vespa)}.lista .buco{stroke-dasharray:3 3;stroke:var(--muted)}
+.sposta{stroke:var(--vespa)}#m-sposta path{fill:var(--vespa)}
+.due:not([data-passo="0"]) .lei{opacity:.28}.due:not([data-passo="0"]) .lei text{text-decoration:line-through}
+.due[data-passo="1"] .suo{stroke:var(--bad);stroke-dasharray:4 5}
+.due[data-passo="2"] .suo,.due[data-passo="3"] .suo{opacity:0}
+.due[data-passo="2"] .nuovo,.due[data-passo="3"] .nuovo{opacity:1}
+.nuovo.tardi{stroke-dasharray:6 4}
+.due[data-passo="2"] .vespa .sola circle,.due[data-passo="3"] .vespa .sola circle{fill:none;stroke:var(--caldo);stroke-width:2}
+.due[data-passo="2"] .vespa .sola text,.due[data-passo="3"] .vespa .sola text{fill:var(--caldo)}
+.due[data-passo="3"] .lista,.due[data-passo="3"] .finito{opacity:1}
+
+/* l'isola: tre ricerche ci cadono dentro, il resto delle parole resta fuori */
+.head h3{font:700 17px var(--sans);color:var(--strong);margin-top:26px}
+.mare{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:14px 26px;align-items:center;border:1px solid var(--line);background:var(--panel);padding:26px 24px}
+.mare ul{list-style:none;margin:0;padding:0;font:400 14px/1.4 var(--mono)}
+.mare small{display:block;font-size:11px;color:var(--muted)}
+.cercano{display:grid;gap:12px;color:var(--caldo)}
+.verso{color:var(--caldo);font:400 20px var(--mono)}
+.mare .otto{border:1px dashed var(--muted);border-radius:44px;padding:22px 34px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;color:var(--strong)}
+.resto{font:400 12px/1.5 var(--mono);color:var(--muted);max-width:15ch}
+@media (max-width:860px){.mare{grid-template-columns:minmax(0,1fr);justify-items:center;padding:20px 14px}.cercano{grid-auto-flow:column;gap:18px;text-align:center}.verso{transform:rotate(90deg)}.mare .otto{padding:20px 18px;gap:12px 20px}.resto{max-width:none;text-align:center}}
+.numeri td{font-variant-numeric:tabular-nums;vertical-align:baseline}
+.numeri small{color:var(--muted);font-size:12px;margin-left:6px;white-space:nowrap}
+@media (max-width:860px){.numeri small{display:block;margin-left:0}}
+/* le tabelle delle prove venute dopo: chiuse, si aprono con un tocco */
+.altre{min-width:0}
+.altre>summary{cursor:pointer;font:400 14px var(--mono);color:var(--fg);padding:12px 0;min-height:44px;box-sizing:border-box;width:fit-content}
+@media (hover: hover) and (pointer: fine){.altre>summary:hover{color:var(--strong)}}.altre>summary::marker{color:var(--accent)}
+.altre>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.altre[open]>*+*{margin-top:22px}
+/* una tabella più larga dello schermo sfuma a destra finché c'è altro da vedere; in fondo il primo sfondo, che scorre con lei, copre il secondo */
+.tablewrap{background:linear-gradient(to left,var(--bg) 40%,transparent) right/56px 100% no-repeat local,linear-gradient(to left,rgba(139,152,149,.17),transparent) right/20px 100% no-repeat scroll}
+@media (prefers-reduced-motion: reduce){.mai,.fra,.pannello line,.lei,.lista,.finito,.sposta{transition:none}}

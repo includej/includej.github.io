@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- il browser esegue e carica solo ciò che viene da questo sito -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types pagina">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>includej · one door</title>
+<!-- quello che si vede quando qualcuno condivide il link: le parole sono quelle della pagina -->
+<meta name="description" content="A personal operating system for habits, sleep, study, money, journaling and travel, built on plain-text files.">
+<link rel="canonical" href="https://includej.github.io/one-door/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://includej.github.io/one-door/">
+<meta property="og:title" content="includej · one door">
+<meta property="og:description" content="A personal operating system for habits, sleep, study, money, journaling and travel, built on plain-text files.">
+<meta property="og:image" content="https://includej.github.io/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="a portrait made of letters: one hand over the eyes, an eye in each palm">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101314">
+<link rel="preload" href="../fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="64x64" href="../img/ritratto-64.png">
+<link rel="apple-touch-icon" href="../img/ritratto-180.png">
+<link rel="stylesheet" href="../css/one-door.css">
+</head>
+<body>
+<nav class="bar" aria-label="Sections">
+  <div class="bar-in">
+    <a class="torna" href="../#projects">← includej</a>
+    <div class="toc" id="toc">
+      <a href="#principles">principles</a><a href="#system">system</a><a href="#write-path">write path</a><a href="#merge">merge</a>
+      <a href="#data">data</a><a href="#frontend">frontend</a><a href="#integrations">integrations</a><a href="#security">security</a>
+      <a href="#quality">quality</a><a href="#process">process</a><a href="#tradeoffs">trade-offs</a><a href="#stack">stack</a><a href="#next">next</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wide hero">
+  <div>
+    <p class="eyebrow">technical overview</p>
+    <h1>one door<i class="cur" aria-hidden="true"></i></h1>
+    <p class="lede">A personal operating system for habits, sleep, study, money, journaling and travel, built on plain-text files.</p>
+    <p class="sub">A single-writer web application on top of a Markdown vault. Four clients, including an AI assistant over MCP, share one validation layer. No framework, no database, no runtime dependencies: Python's standard library on the server, hand-written HTML, CSS and JavaScript in the browser.</p>
+  </div>
+  <div class="term" role="img" aria-label="Terminal: the service is running, today's summary shows habits, study time, sleep and budget.">
+    <div class="term-top"><i></i><i></i><i></i><span>terminal</span></div>
+<pre><span class="l"><span class="p">$</span> systemctl status one-door</span><span class="l"><span class="ok">●</span> one-door.service — personal OS</span><span class="l">  Active: <span class="ok">active (running)</span> since 06:00</span><span class="l">  Memory: 31.2M   Tasks: 4</span><span class="l"> </span><span class="l"><span class="p">$</span> today</span><span class="l">habits   [<span class="ok">###############</span>.....] 3/4</span><span class="l">study    2:15  <span class="m">(timer running)</span></span><span class="l">sleep    7.4 h <span class="m">· 23:40 → 07:05</span></span><span class="l">budget   <span class="w">food 72%</span> · 287 left</span><span class="l"><span class="p">$</span> <span class="m">_</span></span></pre>
+  </div>
+</header>
+
+<main class="wide">
+
+<div class="wide facts reveal">
+  <div><b>1</b><span>process writes the data</span></div>
+  <div><b>0</b><span>runtime dependencies</span></div>
+  <div><b>305</b><span>server tests, plus 326 frontend assertions</span></div>
+  <div><b>14 × 3</b><span>views × themes, phone and desktop</span></div>
+</div>
+
+<section id="principles" class="reveal">
+  <div class="head prose"><p class="eyebrow">principles</p><h2>Four decisions shape everything else</h2></div>
+  <div class="principles">
+    <div><span class="n">01 · storage</span><h3>Plain text is the database</h3><p>Daily notes are Markdown with YAML front matter; transactions are Markdown lines with inline fields; structured series are CSV files with fixed headers. Every byte stays readable and editable in any editor, and outlives the app.</p></div>
+    <div><span class="n">02 · concurrency</span><h3>One writer, many clients</h3><p>Browser, chat bot, command line and AI assistant never touch files directly. They call one HTTP API in one process, which serialises writes behind a lock and edits files line by line with atomic replaces.</p></div>
+    <div><span class="n">03 · consistency</span><h3>The same rules everywhere</h3><p>Validation lives in the API handlers, not in the clients. An expense dictated to the assistant and one typed on the phone go through the same function and produce the same line.</p></div>
+    <div><span class="n">04 · privacy</span><h3>Private by default</h3><p>The app lives on a private network. Secrets are kept apart from the data, and the AI assistant sees health or finance only when explicitly granted.</p></div>
+  </div>
+</section>
+
+<section id="system" class="reveal">
+  <div class="head prose"><p class="eyebrow">system</p><h2>System architecture</h2>
+  <p>Clients on the left, the single writer in the middle, the vault on the right. Point at it and the traffic starts: writes in one colour, scheduled syncs in the other.</p></div>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 1060 520" role="img" aria-label="Four clients send requests to the server process, which is the only writer of the Markdown and CSV vault. The vault syncs to other devices peer to peer. The server pulls external APIs every three hours and proxies a self-hosted photo library.">
+      <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g color="var(--muted)" font-size="12">
+        <text x="24" y="40" class="t-m" font-size="11">CLIENTS</text>
+        <rect class="n" x="24" y="56" width="210" height="58"/><text x="40" y="80" class="t-s" font-size="13">Web app (PWA)</text><text x="40" y="100" class="t-m" font-size="11">fetch · JSON</text>
+        <rect class="n" x="24" y="132" width="210" height="58"/><text x="40" y="156" class="t-s" font-size="13">Chat bot</text><text x="40" y="176" class="t-m" font-size="11">long polling</text>
+        <rect class="n" x="24" y="208" width="210" height="58"/><text x="40" y="232" class="t-s" font-size="13">Command line</text><text x="40" y="252" class="t-m" font-size="11">same command grammar</text>
+        <rect class="n" x="24" y="284" width="210" height="58"/><text x="40" y="308" class="t-s" font-size="13">AI assistant (MCP)</text><text x="40" y="328" class="t-m" font-size="11">JSON-RPC over stdio</text>
+
+        <rect class="n-a" x="350" y="64" width="300" height="290"/>
+        <text x="370" y="92" class="t-a" font-size="11">SERVER · single process</text>
+        <text x="370" y="120" class="t-s" font-size="15">HTTP API</text>
+        <text x="370" y="150">POST /api/*  validate → write</text>
+        <text x="370" y="174" class="t-m">RLock · atomic replace</text>
+        <text x="370" y="198" class="t-m">line-level Markdown edits</text>
+        <line x1="370" y1="216" x2="630" y2="216" stroke="var(--line)"/>
+        <text x="370" y="242">GET /api/data  → snapshot</text>
+        <text x="370" y="266" class="t-m">whole state as one JSON</text>
+        <line x1="370" y1="284" x2="630" y2="284" stroke="var(--line)"/>
+        <text x="370" y="310">scheduler · every 3 h</text>
+        <text x="370" y="334" class="t-m">FX rates, fund prices, sleep data</text>
+
+        <g class="e" marker-end="url(#a1)">
+          <path id="c1" d="M236,85 C290,85 300,150 346,150"/>
+          <path id="c2" d="M236,161 C290,161 300,160 346,160"/>
+          <path id="c3" d="M236,237 C290,237 300,172 346,172"/>
+          <path id="c4" d="M236,313 C290,313 300,184 346,184"/>
+        </g>
+
+        <rect class="n" x="770" y="100" width="266" height="150"/>
+        <text x="786" y="126" class="t-a" font-size="11">VAULT</text>
+        <text x="786" y="152" class="t-s" font-size="15">Markdown + CSV</text>
+        <text x="786" y="180">Journal/Daily/*.md</text>
+        <text x="786" y="202">Finance/Movements/*.md</text>
+        <text x="786" y="224" class="t-m">Data/*.csv · fixed headers</text>
+        <g color="var(--accent)"><path id="w" class="e-a" d="M652,160 L766,160" marker-end="url(#a1)"/></g>
+        <text x="672" y="150" class="t-a" font-size="11">writes</text>
+        <path class="e d" d="M766,200 L656,250" marker-end="url(#a1)"/>
+        <text x="676" y="246" class="t-m" font-size="11">reads</text>
+
+        <rect class="n" x="770" y="330" width="266" height="64"/>
+        <text x="786" y="356" class="t-s" font-size="13">Desktop &amp; phone editor</text><text x="786" y="378" class="t-m" font-size="11">the same files, by hand</text>
+        <path class="e d" d="M903,252 L903,326" marker-end="url(#a1)" marker-start="url(#a1)"/>
+        <text x="914" y="294" class="t-m" font-size="11">peer-to-peer sync</text>
+
+        <rect class="n d" x="350" y="420" width="140" height="64"/><text x="364" y="446" class="t-s" font-size="12">External APIs</text><text x="364" y="468" class="t-m" font-size="11">OAuth 2 · HTTPS</text>
+        <rect class="n d" x="510" y="420" width="140" height="64"/><text x="524" y="446" class="t-s" font-size="12">Photo library</text><text x="524" y="468" class="t-m" font-size="11">self-hosted</text>
+        <path id="s1" class="e" d="M420,418 L420,358" marker-end="url(#a1)"/>
+        <path class="e" d="M580,358 L580,416" marker-end="url(#a1)"/>
+        <text x="430" y="396" class="t-m" font-size="11">pull</text>
+        <text x="590" y="396" class="t-m" font-size="11">proxy · Range</text>
+
+        <!-- traffic -->
+        <circle r="4" class="dot"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#c1"/></animateMotion></circle>
+        <circle r="4" class="dot"><animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite"><mpath href="#c2"/></animateMotion></circle>
+        <circle r="4" class="dot"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#c3"/></animateMotion></circle>
+        <circle r="4" class="dot"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite"><mpath href="#c4"/></animateMotion></circle>
+        <circle r="4" class="dot"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#w"/></animateMotion></circle>
+        <circle r="4" class="dot2"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#s1"/></animateMotion></circle>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Every write path converges on one process. That is what makes a Markdown vault safe to use as a database: there is exactly one place where concurrent writes are serialised and validated, and the files remain the single source of truth.</figcaption>
+  </figure>
+</section>
+
+<section id="write-path" class="reveal">
+  <div class="head prose"><p class="eyebrow">write path</p><h2>Anatomy of a write</h2>
+  <p>A purchase logged from the phone, followed through the system. Select a step, or play the whole trace.</p></div>
+  <div class="trace">
+    <div class="pila">
+      <ol class="steps" id="steps">
+        <li><button type="button"><span class="k">01</span><b>Command</b><span class="x">The chat bot receives a one-line message. The same grammar works in the web app's prompt and from the command line.</span></button></li>
+        <li><button type="button"><span class="k">02</span><b>Parse</b><span class="x">A shared parser extracts amount, category and note. Unknown categories are rejected with the list of valid ones.</span></button></li>
+        <li><button type="button"><span class="k">03</span><b>Validate</b><span class="x">The API handler checks date, amount and category before touching anything. Errors are returned as plain sentences, never stack traces.</span></button></li>
+        <li><button type="button"><span class="k">04</span><b>Write</b><span class="x">Under the write lock, one line is appended to the month's file through a temp file and an atomic rename. Nothing else in the file changes.</span></button></li>
+        <li><button type="button"><span class="k">05</span><b>Snapshot</b><span class="x">The response carries a fresh snapshot of the whole state, so every client redraws from the same data.</span></button></li>
+        <li><button type="button"><span class="k">06</span><b>Render</b><span class="x">The budget panel is a pure function of the snapshot, drawn as a text bar in the style of <code>df -h</code>.</span></button></li>
+      </ol>
+      <div class="controls"><button class="btn" type="button" id="play">Play trace</button><span class="muted">Example data.</span></div>
+    </div>
+    <div class="code" aria-live="polite"><div class="c-top"><span id="ctitle">chat</span><span id="cstep">01 / 06</span></div><pre id="cbody"></pre></div>
+  </div>
+</section>
+
+<section id="merge" class="reveal">
+  <div class="head prose"><p class="eyebrow">concurrency</p><h2>Edits from two devices at once</h2>
+  <p>The journal is edited in the browser while the same file may change through sync or the bot. Instead of last-write-wins, each save sends the text it started from. The server keeps the user's version and re-adds any entry that appeared on disk since then. The merge counts occurrences, so removing an entry stays removed and repeating a save is idempotent.</p></div>
+  <div class="merge">
+    <div class="col3"><h3>base (when editing began)</h3><ul><li>walked to the lake</li><li>call the bank</li></ul></div>
+    <div class="col3"><h3>disk (changed meanwhile)</h3><ul><li>walked to the lake</li><li>call the bank</li><li class="add">+ idea: weekly review</li></ul></div>
+    <div class="col3"><h3>user (being saved)</h3><ul><li>walked to the lake, cold</li><li class="del">call the bank</li></ul></div>
+    <div class="eq" aria-hidden="true">→</div>
+    <div class="col3 res"><h3>result</h3><ul><li>walked to the lake, cold</li><li class="keep">idea: weekly review</li></ul></div>
+  </div>
+</section>
+
+<section id="data" class="reveal">
+  <div class="head prose"><p class="eyebrow">data model</p><h2>Three formats, one schema registry</h2>
+  <p>Each format matches how the data is written and read. A registry in the server declares every CSV table: file, columns, numeric fields and key. Generic load, save, upsert and delete functions work for all of them.</p></div>
+  <div class="model">
+    <div class="card"><span class="tag">markdown · front matter</span><h3>Daily notes</h3><p>One file per day. Properties hold measurements; sections hold writing. The server edits single properties or single list items, leaving the rest intact.</p>
+<pre>---
+mood: 7
+sleep_hours: 7.4
+gym: true
+---
+## Thoughts
+- walked to the lake, cold</pre></div>
+    <div class="card"><span class="tag">markdown · inline fields</span><h3>Transactions</h3><p>One line per movement, queryable by inline fields and tags, readable as a plain list. One file per month.</p>
+<pre>- groceries [date:: 2026-12-10]
+  [amount:: 12.5] #cat/food
+- refund [date:: 2026-12-11]
+  [amount:: 40] [type:: income]</pre></div>
+    <div class="card"><span class="tag">csv · fixed headers</span><h3>Series</h3><p>Weights, workouts, study sessions, trips. Headers never change; a running timer is the one row without an end time.</p>
+<pre>TABLES = {
+  "sessions": {
+    "cols": ["id","date","start",
+             "end","minutes","type"],
+    "num": ["minutes"],
+    "key": ["id"]},
+  ...}</pre></div>
+  </div>
+</section>
+
+<section id="frontend" class="reveal">
+  <div class="head prose"><p class="eyebrow">frontend</p><h2>A terminal you can read like a book</h2>
+  <p>No framework and no build step. Each of the 14 views is a function from the snapshot to an HTML string; drawing helpers such as text bars, sparklines and the ASCII portrait are pure functions with their own unit tests. Responses older than the data on screen are discarded, so a slow request can never roll the interface back. Half-typed text is never overwritten by a refresh.</p></div>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 1060 210" role="img" aria-label="The browser fetches the snapshot, passes it to a view function that returns HTML, and draws charts from theme variables. User actions post to the API and the response snapshot triggers a new render.">
+      <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g color="var(--muted)" font-size="12">
+        <rect class="n" x="20" y="60" width="170" height="64"/><text x="36" y="86" class="t-s">snapshot</text><text x="36" y="108" class="t-m" font-size="11">GET /api/data</text>
+        <rect class="n-a" x="250" y="60" width="200" height="64"/><text x="266" y="86" class="t-s">V[view](snapshot)</text><text x="266" y="108" class="t-m" font-size="11">pure · returns HTML</text>
+        <rect class="n" x="510" y="60" width="170" height="64"/><text x="526" y="86" class="t-s">DOM</text><text x="526" y="108" class="t-m" font-size="11">one innerHTML</text>
+        <rect class="n" x="740" y="60" width="150" height="64"/><text x="756" y="86" class="t-s">after()</text><text x="756" y="108" class="t-m" font-size="11">charts, media</text>
+        <rect class="n" x="510" y="160" width="170" height="40"/><text x="526" y="185" class="t-m" font-size="11">action → POST</text>
+        <g class="e" marker-end="url(#a2)"><line x1="192" y1="92" x2="246" y2="92"/><line x1="452" y1="92" x2="506" y2="92"/><line x1="682" y1="92" x2="736" y2="92"/>
+        <path d="M595,126 L595,156"/><path d="M508,180 C140,180 105,160 105,128"/></g>
+        <text x="300" y="168" class="t-m" font-size="11">response carries a new snapshot</text>
+        <rect class="n d" x="920" y="60" width="120" height="64"/><text x="934" y="86" class="t-s" font-size="12">themes</text><text x="934" y="108" class="t-m" font-size="11">CSS variables</text>
+        <line class="e d" x1="918" y1="92" x2="894" y2="92"/>
+        <text x="20" y="36" class="t-m" font-size="11">RENDER LOOP</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>The whole interface is re-derivable from one JSON document, which makes it easy to test, cache and reason about. Themes are sets of CSS custom properties; charts read their colours from the same variables at draw time.</figcaption>
+  </figure>
+</section>
+
+<section id="integrations" class="reveal">
+  <div class="head prose"><p class="eyebrow">integrations</p><h2>Integrations</h2>
+  <p>Each integration has a narrow contract with the server, and the browser never holds a third-party credential.</p></div>
+  <div class="integrations">
+    <article class="card"><h3>Sleep tracker <span>OAuth 2</span></h3><dl class="kv"><dt>flow</dt><dd>Authorization code, scoped to the data actually used.</dd><dt>tokens</dt><dd>Refresh tokens are single-use, so renewal re-reads the token inside a lock: two threads never spend the same one.</dd><dt>errors</dt><dd>A missing scope is reported as such, never mistaken for an expired token.</dd></dl></article>
+    <article class="card"><h3>Markets <span>scheduled</span></h3><dl class="kv"><dt>sources</dt><dd>Central-bank FX rates and fund prices, fetched every three hours.</dd><dt>storage</dt><dd>Appended to CSV series; positions are valued from them at read time.</dd></dl></article>
+    <article class="card"><h3>Chat bot <span>long polling</span></h3><dl class="kv"><dt>input</dt><dd>The same command grammar as the web prompt, plus an evening check-in and reminders.</dd><dt>writes</dt><dd>Through the same functions and locks as the API.</dd></dl></article>
+    <article class="card"><h3>Reminders <span>scheduled</span></h3><dl class="kv"><dt>reminders</dt><dd>The bot says what is coming, a little before, and afterwards asks how it went.</dd><dt>writes</dt><dd>The answer updates the same CSV as the page, through the same API function and under the same lock.</dd></dl></article>
+    <article class="card"><h3>Photo library <span>proxy</span></h3><dl class="kv"><dt>auth</dt><dd>A read-only API key stays on the server; the browser only sees the proxy.</dd><dt>scope</dt><dd>Only assets from trip albums pass; ids are validated against an allowlist.</dd><dt>video</dt><dd>Streamed in 64 KB chunks with HTTP Range and 206 responses, which mobile Safari requires.</dd></dl></article>
+    <article class="card"><h3>AI assistant <span>MCP</span></h3><dl class="kv"><dt>transport</dt><dd>JSON-RPC 2.0 for the desktop agent, Streamable HTTP for the web one.</dd><dt>auth</dt><dd>OAuth 2.1 with PKCE and rotating tokens. Reviewed by an independent security pass before going live.</dd><dt>tools</dt><dd>Read tools and append-only write tools, all going through the HTTP API.</dd><dt>scopes</dt><dd>Health and finance tools are invisible and refused unless granted. Every call is logged without its arguments.</dd></dl></article>
+  </div>
+</section>
+
+<section id="security" class="reveal">
+  <div class="head prose"><p class="eyebrow">security</p><h2>Defence in depth</h2>
+  <p>The data is worth more than the code, so each layer assumes the one above it might fail.</p></div>
+  <div class="layers">
+    <div class="layer"><div><span class="lv">network</span><b>Private network</b></div><span>The app, the photos and the files are never on the public internet.</span></div>
+    <div class="layer"><div><span class="lv">request</span><b>Writes from the app only</b></div><span>Every POST checks Host, Origin and content type, which blocks cross-site requests from other pages open in the browser.</span></div>
+    <div class="layer"><div><span class="lv">secrets</span><b>Outside the data</b></div><span>Tokens and keys are kept apart from the data, and never reach the browser, the logs or an error message.</span></div>
+    <div class="layer"><div><span class="lv">data</span><b>Encrypted backups</b></div><span>Backups are encrypted, and every week one is restored to prove that it works.</span></div>
+    <div class="layer"><div><span class="lv">bank</span><b>Transactions never leave the server</b></div><span>Statements are read in memory: no third-party service, no copy left behind. Importing the same file twice is harmless.</span></div>
+    <div class="layer"><div><span class="lv">ai</span><b>Scoped and audited</b></div><span>The assistant only appends, never deletes, sees health and finance only when granted, and leaves an audit trail.</span></div>
+    <div class="layer"><div><span class="lv">screen</span><b>Fog for live streams</b></div><span>One toggle blurs amounts and personal writing when the app is shown on a stream. The state stays in the browser, every new view with sensitive data is marked as such, and a browser test scans every page for leaks.</span></div>
+  </div>
+</section>
+
+<section id="quality" class="reveal">
+  <div class="head prose"><p class="eyebrow">quality</p><h2>Tested on fake data, verified in a real browser</h2>
+  <p>Every deployment is preceded by the full suite. A generator builds a fresh fake vault for each run, with dates relative to today, so no test ever touches personal data; external services (sleep API, photo library, chat bot, the main app behind the AI connector) are replaced by in-process fakes, and nothing reaches the network.</p></div>
+  <div class="pyr">
+    <div><div><b>Browser verification · Playwright, Chromium</b><br><span>Every page rendered in every theme on a phone and a desktop viewport, plus 36 targeted checks.</span></div><em>84</em></div>
+    <div><div><b>Frontend assertions · Node, no browser</b><br><span>Pure functions that draw and compute: text bars, sparklines, dates, layouts, merges.</span></div><em>326</em></div>
+    <div><div><b>Server tests · Python unittest</b><br><span>API rules, file edits, integrations, the AI connector and its security, operations.</span></div><em>305</em></div>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>suite</th><th>count</th><th>what it proves</th></tr></thead>
+    <tbody>
+      <tr><td>Core server</td><td>222 tests</td><td>Value rules and validation; line-level Markdown edits that leave everything else intact; the three-way merge of concurrent edits; the command grammar shared by prompt, CLI and bot; budget maths including fixed costs; habits, study timer and the evening check-in; encrypted backup; OAuth renewal races with the sleep API; trips, photo proxy and video streaming with HTTP Range.</td></tr>
+      <tr><td>AI tools (MCP)</td><td>23 tests</td><td>JSON-RPC conformance over stdio, malformed input that must not kill the server, scoped tools that refuse ungranted areas, append-only writes that reject future dates and bad arguments, an audit log that never records arguments.</td></tr>
+      <tr><td>AI connector security</td><td>23 tests</td><td>The authorisation flow, token rotation and reuse detection, revocation under concurrent writes, malformed and oversized requests.</td></tr>
+      <tr><td>Operations</td><td>18 tests</td><td>The status page and its verdicts, and the restore drill: a good copy boots the app, a damaged one is refused.</td></tr>
+      <tr><td>Study import</td><td>19 tests</td><td>Parsing of synced study-chat exports into per-day sessions, without double-counting time already measured by the timer.</td></tr>
+      <tr><td>Frontend functions</td><td>326 assertions</td><td>Every drawing and calculation helper as a pure function, including edge cases such as sessions across midnight and trips across the new year.</td></tr>
+      <tr><td>Browser</td><td>84 renders · 36 checks</td><td>14 views × 3 themes × 2 screen sizes: no horizontal scroll, no console errors, 44 px touch targets on the phone, desktop screenshots identical to the pixel when a change targets only the phone, and the behaviour of the trip page (film strip, inline video, autosave).</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="process" class="reveal">
+  <div class="head prose"><p class="eyebrow">process</p><h2>How features are built</h2>
+  <p>Development is done with an AI coding agent working under a written method. The owner decides what and why; everything else has to be proven.</p></div>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 1060 230" role="img" aria-label="Pipeline: brief, design approved by the owner, plan, failing test, minimal code, passing suite, browser verification, independent review, deploy with backup. Every review finding loops back to a failing test.">
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g color="var(--muted)" font-size="12">
+        <text x="20" y="40" class="t-m" font-size="11">OWNER DECIDES</text><text x="380" y="40" class="t-m" font-size="11">MACHINE PROVES</text>
+        <g>
+          <rect class="n" x="20" y="60" width="100" height="58"/><text x="70" y="84" text-anchor="middle" class="t-s">brief</text><text x="70" y="104" text-anchor="middle" class="t-m" font-size="11">why, for whom</text>
+          <rect class="n" x="136" y="60" width="100" height="58"/><text x="186" y="84" text-anchor="middle" class="t-s">design</text><text x="186" y="104" text-anchor="middle" class="t-m" font-size="11">approved</text>
+          <rect class="n" x="252" y="60" width="100" height="58"/><text x="302" y="84" text-anchor="middle" class="t-s">plan</text><text x="302" y="104" text-anchor="middle" class="t-m" font-size="11">tasks · tests</text>
+          <rect class="n-a" x="380" y="60" width="100" height="58"/><text x="430" y="84" text-anchor="middle" class="t-s">red</text><text x="430" y="104" text-anchor="middle" class="t-m" font-size="11">test fails</text>
+          <rect class="n" x="496" y="60" width="100" height="58"/><text x="546" y="84" text-anchor="middle" class="t-s">code</text><text x="546" y="104" text-anchor="middle" class="t-m" font-size="11">minimal</text>
+          <rect class="n-a" x="612" y="60" width="100" height="58"/><text x="662" y="84" text-anchor="middle" class="t-s">green</text><text x="662" y="104" text-anchor="middle" class="t-m" font-size="11">whole suite</text>
+          <rect class="n" x="728" y="60" width="100" height="58"/><text x="778" y="84" text-anchor="middle" class="t-s">browser</text><text x="778" y="104" text-anchor="middle" class="t-m" font-size="11">3 themes · 2 sizes</text>
+          <rect class="n" x="844" y="60" width="100" height="58"/><text x="894" y="84" text-anchor="middle" class="t-s">review</text><text x="894" y="104" text-anchor="middle" class="t-m" font-size="11">fresh context</text>
+          <rect class="n" x="960" y="60" width="84" height="58"/><text x="1002" y="84" text-anchor="middle" class="t-s">ship</text><text x="1002" y="104" text-anchor="middle" class="t-m" font-size="11">backup first</text>
+        </g>
+        <g class="e" marker-end="url(#a3)"><line x1="121" y1="89" x2="133" y2="89"/><line x1="237" y1="89" x2="249" y2="89"/><line x1="353" y1="89" x2="377" y2="89"/><line x1="481" y1="89" x2="493" y2="89"/><line x1="597" y1="89" x2="609" y2="89"/><line x1="713" y1="89" x2="725" y2="89"/><line x1="829" y1="89" x2="841" y2="89"/><line x1="945" y1="89" x2="957" y2="89"/></g>
+        <g color="var(--accent)"><path id="loop" class="e-a" d="M894,120 V176 H430 V122" marker-end="url(#a3)"/></g>
+        <text x="662" y="200" text-anchor="middle" class="t-a" font-size="12">every finding becomes a failing test first</text>
+        <circle r="4" class="dot"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Decisions taken during implementation are written to a ledger with their cost if wrong, and the reviewer weighs them. A reviewer that never saw the work reads the whole diff before anything is merged.</figcaption>
+  </figure>
+</section>
+
+<section id="tradeoffs" class="reveal">
+  <div class="head prose"><p class="eyebrow">trade-offs</p><h2>Trade-offs and limits</h2>
+  <p>Plain files and a single process are deliberate. They buy simplicity, longevity and data that outlives the software; they also cost things worth stating plainly.</p></div>
+  <h3 class="muted">what the design does not handle</h3>
+  <div class="integrations due">
+    <article class="card"><h3>Every read is a full scan</h3><p>The snapshot re-reads all notes and tables on each request: about 20 ms and 150 KB today. Years of daily notes stay well within that; hundreds of thousands of files would need an index or a cache.</p></article>
+    <article class="card"><h3>One writer, no cross-file transactions</h3><p>Writes are serialised in one process and each file is replaced atomically, but a change spanning two files is not atomic. Almost every write touches a single file, which keeps this acceptable.</p></article>
+    <article class="card"><h3>Sync can conflict</h3><p>Peer-to-peer sync is eventually consistent. A file edited on two offline devices becomes a conflict copy that the app does not merge; the in-app merge only covers edits made while the server is reachable.</p></article>
+    <article class="card"><h3>One machine</h3><p>A single server with no failover. If it is down, the app is down, while the files stay available on every synced device.</p></article>
+  </div>
+  <h3 class="muted">alternatives considered and rejected</h3>
+  <div class="integrations">
+    <article class="card"><h3>SQLite</h3><p>Queries and transactions for free, but the database would become the source of truth and the notes a copy. Editing by hand would need an import step. Plain files keep one truth that every tool can read.</p></article>
+    <article class="card"><h3>A frontend framework</h3><p>Fourteen views of server state do not need a virtual DOM. A framework adds a build step and a dependency tree to maintain for years; pure functions and one render per view are easy to test without a browser.</p></article>
+    <article class="card"><h3>A cloud host</h3><p>No machine to look after, but health, finance and journal data on someone else's, and a monthly bill. A private network gives remote access without publishing the app.</p></article>
+  </div>
+</section>
+
+<section id="stack" class="reveal">
+  <div class="head prose"><p class="eyebrow">stack</p><h2>Stack</h2><p>Few, well-known, replaceable parts.</p></div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>component</th><th>role</th><th>why</th></tr></thead>
+    <tbody>
+      <tr><td>Python standard library</td><td>HTTP server, API, scheduler, tests</td><td>No dependency to update or to break; runs on any Python 3.9+.</td></tr>
+      <tr><td>HTML, CSS, JavaScript</td><td>Interface</td><td>No build step: the file on disk is the file that runs, reloaded on every request.</td></tr>
+      <tr><td>Markdown, YAML, CSV</td><td>Storage</td><td>Formats that outlive any application and stay diffable.</td></tr>
+      <tr><td>Peer-to-peer file sync</td><td>Replication</td><td>The same files on every device without a cloud in between.</td></tr>
+      <tr><td>systemd</td><td>Services and timers</td><td>Restarts, backups, periodic sync.</td></tr>
+      <tr><td>Private network</td><td>Network</td><td>Reachable from personal devices only.</td></tr>
+      <tr><td>Docker</td><td>Photo library</td><td>The official compose stack.</td></tr>
+      <tr><td>Chart.js</td><td>Charts</td><td>Served locally; colours read from the active theme.</td></tr>
+      <tr><td>Playwright</td><td>Browser verification</td><td>Measures real pages instead of guessing.</td></tr>
+      <tr><td>Model Context Protocol</td><td>AI access</td><td>Natural-language questions over personal data, with scoped, audited tools.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="next" class="reveal">
+  <div class="head prose"><p class="eyebrow">next steps</p><h2>Next steps</h2>
+  <p>What is planned, in order, so that operations are as demonstrable as the code.</p></div>
+  <div class="righe">
+    <article class="card"><h3>Status page · done</h3><p>A private view that probes every service, the age of the last backup, sync health and recent errors.</p></article>
+    <article class="card"><h3>Tested restore · done</h3><p>Every week the latest backup is restored into an empty directory, the app boots against it read-only, and the result appears on the status page.</p></article>
+    <article class="card"><h3>Reproducible server · done</h3><p>An Ansible playbook rebuilds the whole server from a clean install. Every test starts from a fresh virtual machine, and a second run must change nothing.</p></article>
+    <article class="card"><h3>Public repository</h3><p>The code with a generated sample vault and no personal data.</p></article>
+  </div>
+</section>
+
+</main>
+
+<footer class="wide"><span>One door · personal project</span><span>python · markdown · a terminal aesthetic</span></footer>
+<script src="../js/lunga.js" defer></script>
+<script src="../js/one-door.js" defer></script>
+</body>
+</html>

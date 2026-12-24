@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- il browser esegue e carica solo ciò che viene da questo sito -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types pagina">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>includej · 95 in 100</title>
+<!-- quello che si vede quando qualcuno condivide il link: le parole sono quelle della pagina -->
+<meta name="description" content="How many words can a search engine forget and still find the right one?">
+<link rel="canonical" href="https://includej.github.io/95-in-100/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://includej.github.io/95-in-100/">
+<meta property="og:title" content="includej · 95 in 100">
+<meta property="og:description" content="How many words can a search engine forget and still find the right one?">
+<meta property="og:image" content="https://includej.github.io/img/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="a portrait made of letters: one hand over the eyes, an eye in each palm">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#101314">
+<link rel="preload" href="../fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="64x64" href="../img/ritratto-64.png">
+<link rel="apple-touch-icon" href="../img/ritratto-180.png">
+<link rel="stylesheet" href="../css/one-door.css">
+<link rel="stylesheet" href="../css/95-in-100.css">
+</head>
+<body>
+<nav class="bar" aria-label="Sections">
+  <div class="bar-in">
+    <a class="torna" href="../#projects">← includej</a>
+    <div class="toc" id="toc">
+      <a href="#question">question</a><a href="#web">the web</a><a href="#trap">trap</a><a href="#cost">cost</a><a href="#repair">repair</a>
+      <a href="#neighbourhoods">neighbourhoods</a><a href="#photos">photos</a><a href="#method">method</a><a href="#alarms">alarms</a><a href="#limits">limits</a><a href="#numbers">numbers</a>
+    </div>
+  </div>
+</nav>
+
+<header class="wide hero">
+  <div>
+    <p class="eyebrow">an experiment</p>
+    <h1>95 in 100<i class="cur" aria-hidden="true"></i></h1>
+    <p class="lede">How many words can a search engine forget and still find the right one?</p>
+    <p class="sub">1,183,514 words from Twitter, in Redis and in Vespa with the same settings, deleted bit by bit until only the last 5% was left. At every step, 10,000 searches, each asking for the ten closest words.</p>
+  </div>
+  <div class="term" role="img" aria-label="Terminal: the log of the Redis run. Recall is 0.7985 with nothing deleted, 0.7955 with half deleted, 0.8436 with 95% deleted.">
+    <div class="term-top"><i></i><i></i><i></i><span>redis, the first night</span></div>
+<pre><span class="l"><span class="m">23:44:58</span>  0% gone: add 1183514 in 1303s</span><span class="l"><span class="m">23:47:37</span>     ef 100  recall <span class="ok">0.7985</span></span><span class="l"><span class="m">23:57:59</span> 50% gone: remove 295879 in 20s</span><span class="l"><span class="m">23:59:30</span>     ef 100  recall <span class="ok">0.7955</span></span><span class="l"><span class="m">00:03:46</span> 90% gone: remove 177527 in 13s</span><span class="l"><span class="m">00:04:32</span>     ef 100  recall <span class="ok">0.8206</span></span><span class="l"><span class="m">00:05:32</span> 95% gone: remove 59176 in 4s</span><span class="l"><span class="m">00:06:15</span>     ef 100  recall <span class="w">0.8436</span>  <span class="m"># higher?</span></span></pre>
+  </div>
+</header>
+
+<main class="wide">
+
+<div class="wide facts reveal">
+  <div><b>1,183,514</b><span>words at the start</span></div>
+  <div><b>59,176</b><span>words at the end</span></div>
+  <div><b>8.4 · 8.6</b><span>of the ten closest still found, by Redis and by Vespa</span></div>
+  <div><b>8.9</b><span>found by a web that never knew the rest</span></div>
+</div>
+
+<section id="question" class="reveal">
+  <div class="head prose"><p class="eyebrow">question</p><h2>A promise without a number</h2></div>
+  <blockquote class="cita"><p>…you can build a large HNSW with millions of elements, later delete 95% of all your elements, and the remaining graph still has good recall and no isolated nodes…</p><footer>antirez, who wrote Redis, <a href="https://antirez.com/news/156" target="_blank" rel="noopener">on its vector sets</a></footer></blockquote>
+  <div class="head prose"><p>It's a strange thing to be able to say. A search engine like this keeps words in a web, each one tied to a few others, and a search walks from one to the next. Take away 95 in 100 and there should be nowhere left to walk.</p>
+  <p>The post doesn't say how good "good" is. I didn't care much who'd win: taking it apart was the best way I knew to understand it.</p></div>
+</section>
+
+<section id="web" class="reveal">
+  <div class="head prose"><p class="eyebrow">the web</p><h2>How a machine walks between words</h2>
+  <p>Here is a small one: <span class="quante">615</span> of those words, tied together in your browser with the same method. Words that people use in the same way are close. Pick any of them to search for it; with a mouse, point at one to see what it's tied to.</p></div>
+  <figure>
+    <div class="comandi">
+      <div class="scelta" role="group" aria-label="Search for" id="cercate"><span>search for</span></div>
+      <div class="scelta" role="group" aria-label="Effort" id="sforzo"><span>effort</span><button type="button" data-ef="10" aria-pressed="true">10</button><button type="button" data-ef="20" aria-pressed="false">20</button><button type="button" data-ef="40" aria-pressed="false">40</button></div>
+    </div>
+    <p class="detto" id="detto-cerca" aria-live="polite"></p>
+    <div class="mappa"><canvas id="mappa-cerca" role="img" aria-label="A map of words. Words with similar meanings are close to each other. A line shows the words a search goes through, from the first to the closest."></canvas><noscript><p>The map is drawn in your browser: it needs JavaScript.</p></noscript></div>
+    <figcaption>Every search starts from the same word. First it jumps along a few long ties, dashed here, then it moves to whatever is closer, until nothing is. It never looks at all the words: that's why it's fast, and why sometimes it misses one. Effort is how many good words it keeps in hand while it looks. In the test it was 100.</figcaption>
+  </figure>
+</section>
+
+<section id="trap" class="reveal">
+  <div class="head prose"><p class="eyebrow">trap</p><h2>It looks like forgetting helps</h2>
+  <p>From the halfway point on, the more they delete, the more they find. It would make a great headline, and it's wrong: with fewer words around, searching is easier. The fair rival is a web built from nothing with only the words that are left, one that never had to forget anything.</p></div>
+  <figure>
+    <div class="comandi"><button class="btn ghost" type="button" id="rivale" aria-pressed="false">Show the web that never forgot</button></div>
+    <div class="grafici" id="grafici-trappola"></div>
+    <figcaption>Of the ten closest words, how many are found, at effort 100. Every point is the average of three runs, 10,000 searches each, judged against the exact answer.</figcaption>
+  </figure>
+</section>
+
+<section id="cost" class="reveal">
+  <div class="head prose"><p class="eyebrow">cost</p><h2>What forgetting really costs</h2>
+  <p>The distance between those two lines. Up to the halfway point they pay the same: two and a half words in a hundred. From there Redis keeps paying, up to five. Vespa stops.</p></div>
+  <figure>
+    <div class="grafici uno" id="grafico-costo"></div>
+    <figcaption>Words missed because of the deletions, out of every hundred it should find. The test ran three times, deleting in a different random order: the line is the average, the band goes from the best run to the worst. With nothing deleted, two webs made of the same words can still differ by almost half a word: anything that small is luck. More effort buys the loss back: with 95% gone, at effort 200, both find more than a web that never forgot does at 100.</figcaption>
+  </figure>
+</section>
+
+<section id="repair" class="reveal">
+  <div class="head prose"><p class="eyebrow">repair</p><h2>What happens to the neighbours</h2>
+  <p>So why don't they lose the same? Both publish their code, and they don't delete a word in the same way. Here is "gloves" leaving a small web like the one above, with the seven words it was tied to.</p></div>
+  <div class="riparo">
+    <div class="pila">
+      <ol class="steps" id="passi">
+        <li><button type="button"><span class="k">01</span><b>Before</b><span class="x">Seven words are tied to it. Two of them are also tied to each other.</span></button></li>
+        <li><button type="button"><span class="k">02</span><b>It leaves</b><span class="x">Each of the seven loses a tie.</span></button></li>
+        <li><button type="button"><span class="k">03</span><b>The repair</b><span class="x">Both pair up the words left behind. Vespa always takes the closest pair first; Redis also looks at what that leaves for the others. Seven is an odd number, so one stays alone: Redis finds it a place, Vespa lets it go with one tie less.</span></button></li>
+        <li><button type="button"><span class="k">04</span><b>Later</b><span class="x">Redis is done. Vespa doesn't like empty places: it takes words from the end of its list, puts them in the holes, and ties each one again from nothing.</span></button></li>
+      </ol>
+      <div class="controls"><button class="btn" type="button" id="avanti">Next step</button></div>
+    </div>
+    <div class="due" id="riparazioni"></div>
+  </div>
+  <div class="head prose"><p>So Redis mends better, and Vespa rebuilds more: by the time 95% is gone, almost every word left in Vespa has been moved, and tied again, at least once.</p>
+  <h3>The test</h3>
+  <p>That was only a reading of their code. So Vespa did everything once more, forbidden to move a single word.</p></div>
+  <figure>
+    <div class="grafici uno" id="grafico-fermo"></div>
+    <figcaption>Words missed because of the deletions, out of every hundred. Redis and Vespa are the averages above, Vespa kept still ran once. What to expect was written down before running it: if the reading was right, the loss had to keep growing.</figcaption>
+  </figure>
+  <div class="head prose"><p>Kept still, Vespa misses 6.2 words in a hundred instead of 2.2, more than Redis. What saves it is the tidying up that comes after. And the tidying isn't even there for that: it's there <a href="https://docs.vespa.ai/en/content/proton.html" target="_blank" rel="noopener">to free memory</a>.</p>
+  <h3>The same favour, to Redis</h3>
+  <p>In Redis nobody tidies up, but anyone can: add a word that's already in, and it's taken out and tied again from nothing. So Redis did everything once more too, and after every step the words that Vespa would have moved went back in.</p></div>
+  <figure>
+    <div class="grafici uno" id="grafico-rimedio"></div>
+    <figcaption>Words missed because of the deletions, out of every hundred. The dashed line is the average of two runs, each in its own random order, and the band goes from one to the other. Here too, what to expect was written down before: from 75% on, less than half of the loss.</figcaption>
+  </figure>
+  <div class="head prose"><p>With 95% gone, Redis misses 1.6 words in a hundred instead of 5.1, no more than Vespa. It isn't free: on the way down 700,000 words were tied again, more than half of the work of building the whole web.</p>
+  <p>If everything leaves at once, it's cheaper to wait for the end. Put back half of the words that are left, and it misses 2.1. Put them all back, and it misses 1.3. Never zero: for that you need a new web, made only with the words that are left, and it's no more work than putting them all back.</p>
+  <p>One warning, if a server has copies: in this version of Redis, the copies never hear that a word was put back. It's <a href="https://github.com/redis/redis/issues/16202" target="_blank" rel="noopener">a known bug</a>, still open at the end of 2026.</p></div>
+</section>
+
+<section id="neighbourhoods" class="reveal">
+  <div class="head prose"><p class="eyebrow">neighbourhoods</p><h2>What if a whole neighbourhood leaves?</h2>
+  <p>Nobody deletes at random. You delete a topic, or everything that belonged to one person, and those words are close to each other. If the web is ever going to break into islands, it's here.</p></div>
+  <figure>
+    <div class="comandi">
+      <div class="scelta" role="group" aria-label="How the words leave" id="modo"><button type="button" data-modo="a" aria-pressed="true">at random</button><button type="button" data-modo="g" aria-pressed="false">by neighbourhood</button></div>
+      <div class="scelta" role="group" aria-label="How many are gone" id="quanto"><span>gone</span></div>
+    </div>
+    <p class="detto" id="detto-via" aria-live="polite"></p>
+    <div class="mappa"><canvas id="mappa-via" role="img" aria-label="The same map of words, emptied step by step, either at random or one neighbourhood after the other."></canvas><noscript><p>The map is drawn in your browser: it needs JavaScript.</p></noscript></div>
+    <figcaption>The words leave in the order of the real test. For the second way, a thousand words were drawn at random, every other word joined the closest of them, and the groups left one after the other. Common words share a few neighbourhoods, so on this map they go together, or stay together.</figcaption>
+  </figure>
+  <figure>
+    <div class="grafici" id="grafici-quartieri"></div>
+    <figcaption>Words missed because of the deletions, out of every hundred. In grey, the test at random. In colour, from the halfway point on, the neighbourhoods: a thousand of them, drawn twice, with a band from one draw to the other, and a hundred large ones, dashed.</figcaption>
+  </figure>
+  <div class="head prose"><p>It never broke. In Redis every word could always be reached, in Vespa all but a handful, the same as with nothing deleted. But it costs, and how much depends on who leaves. With 95% gone, a thousand neighbourhoods had cost Redis 5.8 words in a hundred in the first draw and 6.7 in the second, and Vespa 2.7 and 4.1: more than at random, both times. A hundred large ones cost about the same as at random, 4.5 and 2.6. Even so, both still found about eight of the ten closest.</p>
+  <h3>The island was somewhere else</h3>
+  <p>The only one that ever trapped a search was in a web that had never lost a word. In one of Vespa's runs, three searches out of 10,000 always came back with the same eight words, however hard they looked. The eight have nothing in common, except that they were among the last to arrive. One of the three searches was "freewilly".</p></div>
+  <figure class="isola">
+    <div class="mare">
+      <ul class="cercano" aria-label="The three searches"><li>freewilly</li><li>crimesn</li><li><span lang="ar" dir="rtl">امانيهم</span><small>their wishes</small></li></ul>
+      <span class="verso" aria-hidden="true">→</span>
+      <ul class="otto" aria-label="The eight words of the island"><li>hotwheels</li><li>waitlisted</li><li>lockedup</li><li>florenceandthemachine</li><li><span lang="tr">korkuluk</span><small>scarecrow</small></li><li><span lang="id">sekarat</span><small>dying</small></li><li><span lang="ar" dir="rtl">أموات</span><small>the dead</small></li><li><span lang="ar" dir="rtl">يتصدرون</span><small>they lead</small></li></ul>
+      <p class="resto">1,183,506 other words, out of reach</p>
+    </div>
+  </figure>
+</section>
+
+<section id="photos" class="reveal">
+  <div class="head prose"><p class="eyebrow">photos</p><h2>And if they weren't words?</h2>
+  <p>The same test again, with a million details of photos. Each one is described by 128 numbers that say how the light changes around one point. They are easier to find than words, so the effort is 20 instead of 100: with more, there would be almost nothing to miss.</p></div>
+  <figure>
+    <div class="grafici uno" id="grafico-immagini"></div>
+    <figcaption>Details missed because of the deletions, out of every hundred. Each line ran once, in one random order.</figcaption>
+  </figure>
+  <div class="head prose"><p>The same story, only smaller. Past the halfway point Redis misses more than Vespa here too, and putting some of them back helps again: with 95% gone it misses 0.6 in a hundred instead of 1.6.</p>
+  <p>But the guess written down before said that Redis would end at least one behind Vespa, and it ended 0.6 behind. With so few left, searching is easy, and even a worn web misses little.</p></div>
+</section>
+
+<section id="method" class="reveal">
+  <div class="head prose"><p class="eyebrow">method</p><h2>How it was measured</h2>
+  <p>The same words take two roads. On one they are all put in, then deleted. On the other only the ones that will survive are put in. Same searches, same judge. All of it three times, each with another random order. Point at it to follow them.</p></div>
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 1060 390" role="img" aria-label="The words take two roads through each engine: put everything in and then delete, or put in only the survivors. Ten thousand searches ask both the same thing. A judge compares the answers with the exact ones, found by comparing every search with every word.">
+      <defs><marker id="b1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <g color="var(--muted)" font-size="12">
+        <rect class="n" x="14" y="150" width="200" height="78"/><text x="28" y="176" class="t-s" font-size="13">1,183,514 words</text><text x="28" y="196" class="t-m" font-size="11">100 numbers each</text><text x="28" y="214" class="t-m" font-size="11">a random order to leave</text>
+        <text x="290" y="40" class="t-a" font-size="11">THE ROAD THAT FORGETS</text>
+        <rect class="n-a" x="290" y="56" width="150" height="64"/><text x="306" y="84" class="t-s" font-size="13">put them all in</text><text x="306" y="104" class="t-m" font-size="11">100%</text>
+        <rect class="n-a" x="494" y="56" width="186" height="64"/><text x="508" y="84" class="t-s" font-size="13">delete, step by step</text><text x="508" y="104" class="t-m" font-size="11">10 25 50 75 90 95%</text>
+        <text x="290" y="356" class="t-m" font-size="11">THE ROAD THAT NEVER KNEW</text>
+        <rect class="n" x="290" y="268" width="390" height="64"/><text x="306" y="296" class="t-s" font-size="13">put in only the survivors</text><text x="306" y="316" class="t-m" font-size="11">from 5% up to 100%, nothing is ever deleted</text>
+        <rect class="n" x="494" y="162" width="186" height="58"/><text x="508" y="186" class="t-s" font-size="13">10,000 searches</text><text x="508" y="206" class="t-m" font-size="11">the same for both roads</text>
+        <rect class="n" x="770" y="150" width="120" height="78"/><text x="786" y="176" class="t-s" font-size="13">judge</text><text x="786" y="196" class="t-m" font-size="11">how many of</text><text x="786" y="214" class="t-m" font-size="11">the ten?</text>
+        <rect class="n d" x="728" y="290" width="204" height="64"/><text x="744" y="316" class="t-s" font-size="13">exact answers</text><text x="744" y="336" class="t-m" font-size="11">every search × every word</text>
+        <text x="960" y="184" class="t-s" font-size="22">8.4</text><text x="960" y="208" class="t-m" font-size="11">of ten</text>
+        <g class="e" marker-end="url(#b1)">
+          <path id="p1" d="M216,176 C260,176 240,88 286,88"/><path id="p2" d="M442,88 L490,88"/><path id="p3" d="M682,88 C740,88 720,176 766,176"/>
+          <path id="p4" d="M216,202 C260,202 240,300 286,300"/><path id="p5" d="M682,300 C740,300 720,204 766,204"/>
+          <path d="M590,160 L590,124"/><path d="M590,222 L590,264"/><path d="M830,288 L830,232"/><path id="p6" d="M892,189 L950,189"/>
+        </g>
+        <circle r="4" class="dot"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle>
+        <circle r="4" class="dot"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle>
+        <circle r="4" class="dot"><animateMotion dur="2.4s" begin="0.4s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle>
+        <circle r="4" class="dot2"><animateMotion dur="2.4s" begin="0.2s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle>
+        <circle r="4" class="dot2"><animateMotion dur="2.4s" begin="0.9s" repeatCount="indefinite"><mpath href="#p5"/></animateMotion></circle>
+      </g>
+    </svg>
+    </div>
+    <figcaption>The words are <a href="https://nlp.stanford.edu/projects/glove/" target="_blank" rel="noopener">GloVe</a> vectors, learned at Stanford from two billion tweets, in the version used by <a href="https://ann-benchmarks.com/" target="_blank" rel="noopener">ann-benchmarks</a>. The details of photos are SIFT vectors, from the same collection. Redis 8.10.3 and Vespa 8.781.11, 16 ties per word, effort 200 while building.</figcaption>
+  </figure>
+  <div class="principles">
+    <div><span class="n">who did what</span><h3>An AI ran it</h3><p>The question, the rules and the settings are mine. An AI agent wrote the code, ran it on my laptop for a night and most of the day after, and had to stop and explain every time one of my alarms went off. It also read the code of Redis and Vespa, to find out why they differ.</p></div>
+    <div><span class="n">how the judge was judged</span><h3>Three ways to the same answer</h3><p>The exact answers were compared with the ones published with the data and, in the later tests, at every step with the ones Redis and Vespa give when they're told to compare everything. Always the same. No deleted word ever came back, and Vespa was asked every time which method it had really used.</p></div>
+  </div>
+</section>
+
+<section id="alarms" class="reveal">
+  <div class="head prose"><p class="eyebrow">alarms</p><h2>Four alarms went off</h2>
+  <p>Before starting I wrote down what would mean that something was broken. A wrong number, published, is worse than no number.</p></div>
+  <div class="layers">
+    <div class="layer"><div><span class="lv">too low</span><b>Under 9 in ten at the start</b></div><span>At effort 200 both found 8.6. Two programs that share no code gave the same number, and the published results for these words, with a more careful build, go from 8.7 to 9.0. My alarm was too strict.</span></div>
+    <div class="layer"><div><span class="lv">too good</span><b>It finds more as it forgets</b></div><span>The trap above. It's why there is a second road.</span></div>
+    <div class="layer"><div><span class="lv">memory</span><b>Little is given back</b></div><span>With 95% gone Redis's web is 20 times smaller, but the program still holds 1,158 MB of the 1,409 it had. Vespa's web gets smaller too, but Vespa as a whole stays at 3.2 GB.</span></div>
+    <div class="layer"><div><span class="lv">swap</span><b>The laptop was short of memory</b></div><span>It can't change which words are found, but it can make things slow. So there is no speed on this page: those numbers wouldn't be worth much. The day after, it ran out completely: everything stopped, and three runs had to start over.</span></div>
+  </div>
+</section>
+
+<section id="limits" class="reveal">
+  <div class="head prose"><p class="eyebrow">limits</p><h2>What I still don't know</h2></div>
+  <div class="integrations due">
+    <article class="card"><h3>Why some neighbourhoods hurt more</h3><p>Two draws of the same size didn't cost the same, and a hundred large ones cost less than a thousand small ones. Nothing here says why.</p></article>
+    <article class="card"><h3>If it holds for whole texts</h3><p>Words and photos gave the same answer, but both are made of about a hundred numbers. What people search today is longer: a page of text becomes a thousand numbers or more, and a million of those takes more memory than this laptop can spare.</p></article>
+    <article class="card"><h3>If words keep arriving</h3><p>Here they only leave. In real life others arrive in the meantime, and tie themselves to the ones that are left. It could end up better than this, or worse: it hasn't been tried here.</p></article>
+    <article class="card"><h3>How much it slows down</h3><p>Tidying up takes time, and a search engine has to answer in the meantime. This laptop can't say how much it slows down, because it was busy with other things too.</p></article>
+  </div>
+</section>
+
+<section id="numbers" class="reveal">
+  <div class="head prose"><p class="eyebrow">numbers</p><h2>All the numbers</h2><p>Of the ten closest words, how many are found at effort 100. Average of three runs.</p></div>
+  <div class="tablewrap"><table class="numeri">
+    <thead><tr><th>gone</th><th>words left</th><th>Redis, after forgetting</th><th>Redis, never forgot</th><th>Vespa, after forgetting</th><th>Vespa, never forgot</th></tr></thead>
+    <tbody id="tabella">
+      <tr><td>0%</td><td>1,183,514</td><td>7.994</td><td>7.979</td><td>8.010</td><td>8.025</td></tr>
+      <tr><td>10%</td><td>1,065,163</td><td>7.975</td><td>8.016</td><td>7.974</td><td>8.038</td></tr>
+      <tr><td>25%</td><td>887,636</td><td>7.956</td><td>8.073</td><td>7.927</td><td>8.084</td></tr>
+      <tr><td>50%</td><td>591,757</td><td>7.950</td><td>8.199</td><td>7.939</td><td>8.181</td></tr>
+      <tr><td>75%</td><td>295,879</td><td>8.015</td><td>8.393</td><td>8.118</td><td>8.359</td></tr>
+      <tr><td>90%</td><td>118,352</td><td>8.209</td><td>8.693</td><td>8.415</td><td>8.615</td></tr>
+      <tr><td>95%</td><td>59,176</td><td>8.420</td><td>8.931</td><td>8.647</td><td>8.870</td></tr>
+    </tbody>
+  </table></div>
+  <div class="head prose"><p>What forgetting cost: words missed, out of a hundred, that a web which never forgot would have found. In small, the best and the worst of the runs, where there was more than one.</p></div>
+  <div class="tablewrap"><table class="numeri">
+    <thead><tr><th>gone</th><th>Redis</th><th>Vespa</th><th>Vespa, kept still</th><th>Redis, tidied</th></tr></thead>
+    <tbody id="perse">
+      <tr><td>0%</td><td>−0.1 <small>−0.2 to −0.1</small></td><td>0.1 <small>0.1 to 0.2</small></td><td>0.1</td><td>−0.3 <small>−0.4 to −0.2</small></td></tr>
+      <tr><td>10%</td><td>0.4 <small>0.0 to 0.8</small></td><td>0.6 <small>0.4 to 0.9</small></td><td>0.6</td><td>0.2 <small>0.1 to 0.3</small></td></tr>
+      <tr><td>25%</td><td>1.2 <small>0.8 to 1.5</small></td><td>1.6 <small>1.4 to 1.7</small></td><td>1.4</td><td>1.0 <small>0.8 to 1.2</small></td></tr>
+      <tr><td>50%</td><td>2.5 <small>2.4 to 2.6</small></td><td>2.4 <small>2.3 to 2.5</small></td><td>2.6</td><td>1.7 <small>1.5 to 1.9</small></td></tr>
+      <tr><td>75%</td><td>3.8 <small>3.6 to 3.9</small></td><td>2.4 <small>2.2 to 2.6</small></td><td>4.4</td><td>1.7 <small>1.6 to 1.8</small></td></tr>
+      <tr><td>90%</td><td>4.8 <small>4.8 to 4.9</small></td><td>2.0 <small>1.9 to 2.0</small></td><td>5.7</td><td>1.8 <small>1.7 to 1.9</small></td></tr>
+      <tr><td>95%</td><td>5.1 <small>4.9 to 5.4</small></td><td>2.2 <small>2.1 to 2.4</small></td><td>6.2</td><td>1.6 <small>1.5 to 1.7</small></td></tr>
+    </tbody>
+  </table></div>
+  <details class="altre"><summary>The tests that came after</summary>
+  <div class="head prose"><p>Redis, tidied only once, when 95% was gone: how many of the words left were put back, and what it still misses.</p></div>
+  <div class="tablewrap"><table class="numeri">
+    <thead><tr><th>put back</th><th>words</th><th>found, out of ten</th><th>missed, out of a hundred</th></tr></thead>
+    <tbody id="rimesse">
+      <tr><td>0%</td><td>0</td><td>8.425</td><td>5.0</td></tr>
+      <tr><td>25%</td><td>14,794</td><td>8.604</td><td>3.2</td></tr>
+      <tr><td>50%</td><td>29,588</td><td>8.712</td><td>2.1</td></tr>
+      <tr><td>75%</td><td>44,382</td><td>8.774</td><td>1.5</td></tr>
+      <tr><td>100%</td><td>59,176</td><td>8.798</td><td>1.3</td></tr>
+    </tbody>
+  </table></div>
+  <div class="head prose"><p>What it cost when whole neighbourhoods left, drawn in three ways.</p></div>
+  <div class="tablewrap"><table class="numeri">
+    <thead><tr><th>gone</th><th>Redis, 1,000 of them</th><th>Redis, another 1,000</th><th>Redis, 100 large ones</th><th>Vespa, 1,000 of them</th><th>Vespa, another 1,000</th><th>Vespa, 100 large ones</th></tr></thead>
+    <tbody id="quartieri">
+      <tr><td>50%</td><td>2.7</td><td>2.6</td><td>1.6</td><td>2.4</td><td>2.2</td><td>2.0</td></tr>
+      <tr><td>75%</td><td>3.6</td><td>4.1</td><td>2.7</td><td>2.7</td><td>2.5</td><td>2.2</td></tr>
+      <tr><td>90%</td><td>5.8</td><td>5.5</td><td>3.8</td><td>2.7</td><td>3.1</td><td>2.2</td></tr>
+      <tr><td>95%</td><td>5.8</td><td>6.7</td><td>4.5</td><td>2.7</td><td>4.1</td><td>2.6</td></tr>
+    </tbody>
+  </table></div>
+  <div class="head prose"><p>Of the ten closest details of photos, how many are found at effort 20.</p></div>
+  <div class="tablewrap"><table class="numeri">
+    <thead><tr><th>gone</th><th>Redis, after forgetting</th><th>Redis, tidied</th><th>Redis, never forgot</th><th>Vespa, after forgetting</th><th>Vespa, never forgot</th></tr></thead>
+    <tbody id="immagini">
+      <tr><td>0%</td><td>8.468</td><td>8.473</td><td>8.476</td><td>8.287</td><td>8.303</td></tr>
+      <tr><td>10%</td><td>8.443</td><td>8.471</td><td>8.498</td><td>8.241</td><td>8.308</td></tr>
+      <tr><td>25%</td><td>8.420</td><td>8.500</td><td>8.551</td><td>8.166</td><td>8.362</td></tr>
+      <tr><td>50%</td><td>8.431</td><td>8.536</td><td>8.659</td><td>8.197</td><td>8.457</td></tr>
+      <tr><td>75%</td><td>8.531</td><td>8.688</td><td>8.812</td><td>8.430</td><td>8.641</td></tr>
+      <tr><td>90%</td><td>8.850</td><td>8.981</td><td>9.089</td><td>8.774</td><td>8.904</td></tr>
+      <tr><td>95%</td><td>9.104</td><td>9.206</td><td>9.265</td><td>9.018</td><td>9.116</td></tr>
+    </tbody>
+  </table></div>
+  </details>
+</section>
+
+</main>
+
+<footer class="wide"><span>95 in 100 · personal project</span><span>redis · vespa · one laptop</span></footer>
+<script src="../js/lunga.js" defer></script>
+<script src="../js/parole.js" defer></script>
+<script src="../js/rete.js" defer></script>
+<script src="../js/95-in-100.js" defer></script>
+</body>
+</html>

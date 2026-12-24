@@ -1,0 +1,2 @@
+// Prima che la pagina si disegni: con JavaScript si vede una sezione sola. Senza questo, su una rete lenta, comparirebbero per un attimo tutte in fila.
+document.documentElement.classList.add("js"); if (!["", "#", "#home"].includes(location.hash || "#" + ((history.state && history.state.sezione) || ""))) document.documentElement.classList.add("altrove"); // altrove: si arriva su un'altra sezione, con «#nome» o ricaricando; la accende js/site.js
