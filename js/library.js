@@ -112,6 +112,8 @@ scaffale.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") r
   const q = x.meta, b = libri.find(o => o.e.contains(e.target)); x.meta = e.clientX - scaffale.getBoundingClientRect().left; if (b) guarda(b); else if (scelto) guarda(null); if (libri.every(b => b.k < .01)) x.ora = x.meta; if (scelto && Math.abs(q - x.meta) > .2) sveglia(); });
 addEventListener("pointerdown", e => { dito = e.pointerType !== "mouse"; }, true);
 
+// quanti pixel è grande una lettera
+function casella() { const d = Math.min(2, devicePixelRatio || 1), [cw, ch] = !largo.matches && d > 1.4 ? [2.67, 4] : d > 1.4 ? [3.5, 5.5] : [4, 6]; return { d, a: Math.max(3, Math.round(cw * d)), b: Math.max(5, Math.round(ch * d)) }; }
 // quanto sono grandi i libri, su quante file, e dove stanno da fermi
 function misura() {
   tel = !largo.matches; sezione.classList.toggle("stretta", tel); W = scaffale.clientWidth; const tutti = libri.filter(b => !(tel && b === verde)), taglia = tel ? Math.ceil(tutti.length / 2) : tutti.length; verde.li.hidden = tel; form.elements.da.enterKeyHint = tel ? "next" : "send"; righe = []; for (let i = 0; i < tutti.length; i += taglia) righe.push(tutti.slice(i, i + taglia));
@@ -121,7 +123,7 @@ function misura() {
     let prima = 0; r.forEach(b => { b.w = b.largo * s; b.h = b.alto * s; b.cop = b.h * b.formato; b.vuoto = b.stacco * s + (b.gradi ? 1 + Math.min(b.h, prima || b.h) * Math.tan(radianti(b.gradi)) : 1); b.zona = b.vuoto + b.w; b.piano = r.piano; prima = b.h; }); r.somma = r.reduce((q, b) => q + b.zona, 0); r.da = (W - r.somma) / 2; let da = r.da;
     r.forEach(b => { b.z0 = da; da += b.zona; b.e.style.cssText = `left:${b.z0}px;top:${b.piano - b.h}px;width:${b.zona}px;height:${b.h + 12}px`; }); });
   vista.style.top = tel ? "" : righe[0].piano + 52 + "px"; esito.style.top = tel ? "" : righe[0].piano + 52 + "px"; sussurri.style.height = tel ? "" : righe[0].piano + "px";
-  const d = Math.min(2, devicePixelRatio || 1), [cw, ch] = tel && d > 1.4 ? [2.67, 4] : d > 1.4 ? [3.5, 5.5] : [4, 6], a = Math.max(3, Math.round(cw * d)), b = Math.max(5, Math.round(ch * d)), C = Math.floor(W * d / a), R = Math.floor(H * d / b); tela.width = C * a; tela.height = R * b; tela.style.width = C * a / d + "px"; tela.style.height = R * b / d + "px"; m.misura(C, R, a, b, d);
+  const { a, b, d } = casella(), C = Math.floor(W * d / a), R = Math.floor(H * d / b); tela.width = C * a; tela.height = R * b; tela.style.width = C * a / d + "px"; tela.style.height = R * b / d + "px"; m.misura(C, R, a, b, d);
 }
 // il libro che si guarda si gira e si allarga; quelli prima vanno a sinistra e quelli dopo a destra, in modo che il punto sotto il mouse resti sullo stesso libro
 function disponi() {
@@ -130,7 +132,8 @@ function disponi() {
     let da = limita(r.da - prima, 0, Math.max(0, W - r.somma - piu)); r.forEach(b => { const i = libri.indexOf(b); b.X = da + b.V; b.Y = b.piano + 4 + 6 * b.k; L.set([b.X, b.Y, b.W, b.H], i * 4); G.set([b.cos, b.sin, b.C, b.k], i * 4); M.set([radianti(b.gradi) * (1 - b.k), b.c, b.l.stato === "reading" ? 1 : 0], i * 3); T.set([b.X - b.H * Math.sin(radianti(b.gradi) * (1 - b.k)) - 2, da + b.ora + 6], i * 2); da += b.ora; }); });
   return { libro: L, giro: G, modo: M, tratto: T, piani: [righe[0].piano, righe[1] ? righe[1].piano : 0], fascia: [Math.min(...righe[0].map(b => b.Y - b.H * 1.08)), righe.at(-1).piano + 34] };
 }
-function disegna() { const u = disponi(); m.scrivi({ ...u, fitto: 1 }, { dorsi: fogli[0], coperte: fogli[2] }); gl.viewport(0, 0, tela.width, tela.height); const q = m.pronte(0); fogli.forEach((f, i) => m.lega(4 + i, f)); m.usa(stampa, { ...u, ...q, dorsi: 4, titoli: 5, coperte: 6, fitto: m.dpr, alta: tela.height, dpr: m.dpr }); }
+function disegna() { const u = disponi(); m.scrivi({ ...u, fitto: 1 }, { dorsi: fogli[0], coperte: fogli[2] }); stampaTutto(u); }
+function stampaTutto(u) { gl.viewport(0, 0, tela.width, tela.height); const q = m.pronte(0); fogli.forEach((f, i) => m.lega(4 + i, f)); m.usa(stampa, { ...u, ...q, dorsi: 4, titoli: 5, coperte: 6, fitto: m.dpr, alta: tela.height, dpr: m.dpr }); }
 const sveglia = () => { if (!giro && pronto && m.celle && attiva() && !gl.isContextLost()) giro = requestAnimationFrame(passo); };
 function passo(ms) {
   giro = 0; if (!attiva()) return; const subito = calma.matches, dt = ultimo ? Math.min(.05, (ms - ultimo) / 1000) : .016; ultimo = ms; let ancora = false;
@@ -138,15 +141,34 @@ function passo(ms) {
   const d = x.meta - x.ora; x.ora += subito ? d : d * (1 - Math.exp(-dt * 9)); if (Math.abs(x.meta - x.ora) > .3) ancora = true; disegna(); if (volo) volo.segui(); if (ancora) sveglia(); else ultimo = 0;
 }
 function rifaiFogli() { const [a, b] = disegnaDorsi(); fogli.forEach(f => gl.deleteTexture(f)); fogli = [a, b, disegnaCoperte()].map(m.immagine); }
-function prepara() { m = Lettere.macchina(gl, { scena: SCENA, uniformi: GLSL, luce: LUCE, fondo: FONDO }); stampa = m.programma(Lettere.LEGGI + GLSL + STAMPA); fogli = []; rifaiFogli(); }
+let mosso = 0; const muove = () => { mosso = performance.now(); }; for (const t of ["pointermove", "pointerdown", "keydown", "scroll", "cambiosezione"]) addEventListener(t, muove, { passive: true, capture: true });
+const pausa = ms => new Promise(r => setTimeout(r, ms));
+async function respiro() { // fra un passo e l'altro la pagina risponde. Se si sta guardando altro, si aspetta che mouse e tasti siano fermi: lo scatto non deve finire in un'altra sezione
+  while (!attiva() && performance.now() - mosso < 600) await pausa(100); if (attiva() || !window.requestIdleCallback) return pausa(0); await new Promise(r => requestIdleCallback(r, { timeout: 500 }));
+}
+async function prepara() { // prima i programmi, poi un foglio alla volta: tutto insieme bloccava la pagina per quasi un secondo
+  m = Lettere.macchina(gl, { scena: SCENA, uniformi: GLSL, luce: LUCE, fondo: FONDO }); stampa = m.programma(Lettere.LEGGI + GLSL + STAMPA); fogli = []; await m.attendi(); await respiro();
+  const tele = disegnaDorsi(); await respiro(); tele.push(disegnaCoperte()); for (const t of tele) { await respiro(); fogli.push(m.immagine(t)); } await respiro(); if (attiva()) return;
+  const { a, b, d } = casella(); tela.width = a; tela.height = b; m.misura(1, 1, a, b, d); m.scrivi({}, { dorsi: fogli[0], coperte: fogli[2] }); stampaTutto({}); gl.flush(); // una prova da una lettera sola: la scheda video finisce di prepararsi al primo disegno, e senza flush lo rimanderebbe a quando si apre la pagina
+}
 const rinuncia = () => { scaffale.remove(); elenco.hidden = false; sezione.classList.remove("viva"); sezione.classList.add("stretta"); tel = true; removeEventListener("cambiosezione", apri); arrivo(); };
 const foto = async src => { const i = new Image(); i.src = src; await i.decode(); return i; };
-async function apri() { // copertine e scheda video si usano solo da quando si apre la library
-  if (!attiva()) return; if (!chiesto) { chiesto = true; try { const [s, o] = await Promise.all([foto("img/library/tela.webp"), foto("img/library/copertina.svg"), document.fonts.load('700 24px "JetBrains Mono"'), document.fonts.load('500 20px "EB Garamond"'), ...libri.map(async b => { if (b.l.copertina) try { b.foto = await foto(b.l.copertina); b.formato = b.foto.naturalWidth / b.foto.naturalHeight; } catch (e) {} })]); stoffa = s; oro = o; } catch (e) {}
-    gl = window.WebGL2RenderingContext && Lettere.apri(tela, { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return rinuncia(); prepara(); pronto = true; if (largo.matches) { for (const s of ["libro-s", "libro-d", "trama"]) foto(`img/library/${s}.webp`).catch(() => {}); document.fonts.load('23px "La Belle Aurore"'); } } if (!pronto) return; await m.attendi(); if (!attiva()) return;
-  misura(); if (tel && !scelto) { x.meta = x.ora = righe[0][0].z0; guarda(righe[0][0]); } sveglia(); // sul telefono il primo è già aperto
+let scaricate = null, preparata = null; // una volta sola, da chi arriva prima: chi apre la library o chi ci sta per passare
+async function scarica() {
+  try { const [s, o] = await Promise.all([foto("img/library/tela.webp"), foto("img/library/copertina.svg"), document.fonts.load('700 24px "JetBrains Mono"'), document.fonts.load('500 20px "EB Garamond"'), ...libri.map(async b => { if (b.l.copertina) try { b.foto = await foto(b.l.copertina); b.formato = b.foto.naturalWidth / b.foto.naturalHeight; } catch (e) {} })]); stoffa = s; oro = o; } catch (e) {}
 }
-sezione.classList.add("viva"); elenco.hidden = true; tela.addEventListener("webglcontextlost", e => e.preventDefault()); tela.addEventListener("webglcontextrestored", () => { prepara(); m.C = 0; apri(); });
+async function preparaTutto() {
+  await (scaricate ??= scarica()); await respiro(); gl = window.WebGL2RenderingContext && Lettere.apri(tela, { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl) return rinuncia(); await prepara(); pronto = true;
+}
+async function apri() {
+  if (!attiva()) return; await (preparata ??= preparaTutto()); if (!pronto || !attiva()) return;
+  if (!chiesto && largo.matches) { chiesto = true; for (const s of ["libro-s", "libro-d", "trama"]) foto(`img/library/${s}.webp`).catch(() => {}); document.fonts.load('23px "La Belle Aurore"'); } // il libro da scrivere
+  misura(); if (tel && !scelto) { x.meta = x.ora = righe[0][0].z0; guarda(righe[0][0]); } sveglia(); // sul telefono il primo è già aperto
+  scaffale.classList.add("pronto"); // chi arriva prima che sia pronta vede affiorare libri e frasi insieme; dopo, è già tutto lì
+}
+// Si prepara mentre si guarda altro, dal primo cambio di sezione. Sulla home ferma il computer scarica soltanto: la scheda video lì serve ai quadri. Con il risparmio dati, tutto solo aprendola.
+if (!navigator.connection?.saveData) { addEventListener("cambiosezione", () => { preparata ??= preparaTutto(); }, { once: true }); if (largo.matches) addEventListener("load", () => setTimeout(() => { scaricate ??= scarica(); }, 2500)); }
+sezione.classList.add("viva"); elenco.hidden = true; tela.addEventListener("webglcontextlost", e => e.preventDefault()); tela.addEventListener("webglcontextrestored", async () => { pronto = false; await (preparata = prepara().then(() => { pronto = true; })); apri(); });
 let attesaMisura = 0; addEventListener("resize", () => { clearTimeout(attesaMisura); attesaMisura = setTimeout(apri, 140); });
 
 // ---- il libro dei consigli. Sullo schermo largo sta sullo scaffale: si tira fuori, si apre in mezzo, e con Esc o cliccando fuori torna al suo posto.

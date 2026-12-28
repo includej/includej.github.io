@@ -440,6 +440,7 @@ html.js main > section { scroll-margin-top: 100vh; }
 
 /* lo scaffale: lo disegna js/library.js, scritto in lettere. Sopra la tela ogni libro ha il suo collegamento, dove sta da fermo; dietro, il muro di frasi */
 .scaffale { position: relative; }
+.scaffale:not(.pronto) { opacity: 0; overflow: hidden; } /* finché i libri non ci sono, niente: poi affiorano con le frasi. Le frasi non hanno ancora la loro altezza e farebbero scorrere la pagina */
 .scaffale canvas { position: absolute; left: 0; top: 0; display: block; }
 .mensola { list-style: none; margin: 0; padding: 0; }
 .dorso { position: absolute; box-sizing: border-box; padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; }
@@ -505,6 +506,7 @@ html:not(.js) #library .sotto { display: none; } /* senza JavaScript il libro da
 @keyframes affiora { from { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .vista > * { animation: affiora .4s backwards; }
+  .scaffale { transition: opacity .5s; }
   .scaffale canvas, .sussurri { transition: opacity .7s; }
   .sussurri i { transition: opacity .8s; }
   .sussurri i:is(.accesa, .sua) { transition-duration: .3s; }

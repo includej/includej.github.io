@@ -145,7 +145,7 @@ In `#library` i primi undici `li.libro` diventano dorsi sullo scaffale (quelli c
 Ogni libro ha `data-copertina` (immagine alta 400px in `img/libri/`) e `data-tinta="#tela #scritta #fregio"`, i tre colori del dorso presi dalla copertina; senza, il libro è verde e oro.
 `data-spessore` su un libro è la larghezza del dorso (se manca, la sceglie il sito). Quelli `reading` hanno il segnalibro.
 
-Lo scaffale è scritto in lettere (`js/library.js`, con `js/lettere.js`): il libro che si guarda si gira e diventa vero, gli altri gli fanno posto. In cima al file le costanti da provare.
+Lo scaffale è scritto in lettere (`js/library.js`, con `js/lettere.js`): il libro che si guarda si gira e diventa vero, gli altri gli fanno posto. In cima al file le costanti da provare. Si prepara a passi mentre si guarda un'altra sezione, così arrivandoci è già pronto.
 Al tocco il primo mostra il libro, il secondo apre il link. Dietro, dai 900px in su, un muro fatto con le frasi di `ul.citazioni`: `data-di` è l'autore, `data-libro` (il titolo esatto) la fa accendere con quel libro.
 Le citazioni sono testuali, prese dagli originali. Senza WebGL2 o senza JavaScript resta l'elenco. Tela e disegno della copertina (`copertina.svg`) sono generati; il carattere è EB Garamond (`fonts/OFL-eb-garamond.txt`).
 
