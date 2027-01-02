@@ -193,7 +193,7 @@ si riparte dai file completi di JetBrains e si rifà la riduzione con `pyftsubse
 
 Quando qualcuno manda il link, chi lo riceve vede titolo, descrizione e immagine: sono i `<meta>` in cima a `index.html`, `one-door/` e `95-in-100/`.
 La descrizione è la prima frase della pagina, parola per parola: cambiando quella va cambiata anche qui (`tests/test_condivisione.js` se ne accorge).
-L'immagine è `img/anteprima.jpg`, 1200x630 e sotto i 300 KB, altrimenti alcune chat non la mostrano: il ritratto della home con le righe dell'introduzione, senza coordinate. `95-in-100/` ha la sua, `img/anteprima-95.jpg`, stesse misure: il titolo, la domanda e il grafico della trappola.
+L'immagine è `img/anteprima.jpg`, 1200x630 e sotto i 300 KB, altrimenti alcune chat non la mostrano: il ritratto della home con le righe dell'introduzione, senza coordinate. `95-in-100/` ha la sua, `img/anteprima-95.jpg`, stesse misure: cento parole, cinque ancora accese, e il titolo.
 
 ### Gli indirizzi
 
