@@ -13,10 +13,10 @@
 <meta property="og:url" content="https://includej.github.io/95-in-100/">
 <meta property="og:title" content="includej · 95 in 100">
 <meta property="og:description" content="How many words can a search engine forget and still find the right one?">
-<meta property="og:image" content="https://includej.github.io/img/anteprima.jpg">
+<meta property="og:image" content="https://includej.github.io/img/anteprima-95.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="a portrait made of letters: one hand over the eyes, an eye in each palm">
+<meta property="og:image:alt" content="a chart: with 95% of the words gone, Redis finds 8.4 of the ten closest, Vespa 8.6, a web that never forgot 8.9">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
@@ -47,7 +47,7 @@
   </div>
   <div class="term" role="img" aria-label="Terminal: the log of the Redis run. Recall is 0.7985 with nothing deleted, 0.7955 with half deleted, 0.8436 with 95% deleted.">
     <div class="term-top"><i></i><i></i><i></i><span>redis, the first night</span></div>
-<pre><span class="l"><span class="m">23:44:58</span>  0% gone: add 1183514 in 1303s</span><span class="l"><span class="m">23:47:37</span>     ef 100  recall <span class="ok">0.7985</span></span><span class="l"><span class="m">23:57:59</span> 50% gone: remove 295879 in 20s</span><span class="l"><span class="m">23:59:30</span>     ef 100  recall <span class="ok">0.7955</span></span><span class="l"><span class="m">00:03:46</span> 90% gone: remove 177527 in 13s</span><span class="l"><span class="m">00:04:32</span>     ef 100  recall <span class="ok">0.8206</span></span><span class="l"><span class="m">00:05:32</span> 95% gone: remove 59176 in 4s</span><span class="l"><span class="m">00:06:15</span>     ef 100  recall <span class="w">0.8436</span>  <span class="m"># higher?</span></span></pre>
+<pre><span class="l"><span class="m">23:44:58</span>  0% gone: add 1183514</span><span class="l"><span class="m">23:47:37</span>     ef 100  recall <span class="ok">0.7985</span></span><span class="l"><span class="m">23:57:59</span> 50% gone: remove 295879</span><span class="l"><span class="m">23:59:30</span>     ef 100  recall <span class="ok">0.7955</span></span><span class="l"><span class="m">00:03:46</span> 90% gone: remove 177527</span><span class="l"><span class="m">00:04:32</span>     ef 100  recall <span class="ok">0.8206</span></span><span class="l"><span class="m">00:05:32</span> 95% gone: remove 59176</span><span class="l"><span class="m">00:06:15</span>     ef 100  recall <span class="w">0.8436</span>  <span class="m"># higher?</span></span></pre>
   </div>
 </header>
 
@@ -131,7 +131,7 @@
   </figure>
   <div class="head prose"><p>With 95% gone, Redis misses 1.6 words in a hundred instead of 5.1, no more than Vespa. It isn't free: on the way down 700,000 words were tied again, more than half of the work of building the whole web.</p>
   <p>If everything leaves at once, it's cheaper to wait for the end. Put back half of the words that are left, and it misses 2.1. Put them all back, and it misses 1.3. Never zero: for that you need a new web, made only with the words that are left, and it's no more work than putting them all back.</p>
-  <p>One warning, if a server has copies: in this version of Redis, the copies never hear that a word was put back. It's <a href="https://github.com/redis/redis/issues/16202" target="_blank" rel="noopener">a known bug</a>, still open at the end of 2026.</p></div>
+  <p>One warning: in this version of Redis, putting a word back isn't written to the append-only file or sent to copies, so it can be lost after a restart. It's <a href="https://github.com/redis/redis/issues/16202" target="_blank" rel="noopener">a reported bug</a>, still open at the end of 2026.</p></div>
 </section>
 
 <section id="neighbourhoods" class="reveal">
